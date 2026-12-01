@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formulaire de recrutement 2026/2027 | Les Créateurs Sociaux</title>
+<meta name="description" content="Rejoins Les Créateurs Sociaux, le club étudiant de la FEG Fès. Formulaire de recrutement 2026/2027.">
+<meta name="theme-color" content="#f3f8f7">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2ED3CC;--accent-d:#0A7C7A;--ink:#0b1f1e;--mute:#5b6f6d;--bg:#f3f8f7;--card:#fff;--line:#d9e6e4;--serif:"Fraunces","Iowan Old Style",Georgia,serif;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;line-height:1.45;background:var(--bg);overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+body::before{width:420px;height:420px;background:rgba(46,211,204,.28);top:-140px;right:-120px}
+body::after{width:380px;height:380px;background:rgba(10,124,122,.14);bottom:-140px;left:-120px}
+.top{position:sticky;top:0;z-index:10;background:rgba(243,248,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 16px 10px}
+.top-in{max-width:640px;margin:0 auto}
+.top-r{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;margin-bottom:9px}
+.top-r a.home{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;min-height:32px}
+.top-r .logo{width:26px;height:auto;color:var(--accent-d)}
+.top-r span{color:var(--mute);font-weight:500}
+.track{height:8px;background:#dcebe9;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7ff0ea);border-radius:9px;transition:width .5s var(--out)}
+main{max-width:640px;margin:0 auto;padding:18px 16px 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 20px 20px;box-shadow:0 1px 0 #fff inset,0 18px 50px -24px rgba(10,60,58,.28);min-height:430px;display:flex;flex-direction:column}
+.step{display:flex;flex-direction:column;flex:1;animation:in .45s var(--out) both}
+.step.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.chip{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-d);background:#e3f6f5;border-radius:999px;padding:6px 12px}
+h1,h2{margin:18px 0 0;font-size:clamp(26px,6.4vw,36px);line-height:1.1;letter-spacing:-.04em;font-weight:800}
+h1 em,h2 em{font-family:var(--serif);font-weight:500;color:var(--accent-d)}
+.help{margin:10px 0 0;color:var(--mute);font-size:16px}
+.secnote{margin:12px 0 0;font-size:14px;color:var(--accent-d);font-weight:500}
+.body{margin-top:22px;flex:1}
+input[type=text],input[type=tel],textarea{width:100%;background:#f7fbfa;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:16px;font:inherit;font-size:18px;min-height:58px;transition:border-color .2s,box-shadow .2s,background .2s}
+textarea{min-height:170px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 5px rgba(46,211,204,.2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.pills{display:grid;gap:10px}
+.pills label{position:relative;display:block}
+.pills input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills span{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 18px;border:2px solid var(--line);border-radius:18px;font-size:17px;font-weight:600;background:#f7fbfa;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.pills span::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b8cfcc;background:#fff;transition:all .2s}
+.pills label:hover span{border-color:var(--accent)}
+.pills input:active+span{transform:scale(.985)}
+.pills input:checked+span{background:#e3f6f5;border-color:var(--accent);box-shadow:0 0 0 4px rgba(46,211,204,.18)}
+.pills input:checked+span::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062a28' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/80% no-repeat;border-color:var(--accent)}
+.pills input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.nav{display:flex;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer;padding:0 24px;text-decoration:none;transition:transform .15s,box-shadow .25s,background .2s,border-color .2s,opacity .2s}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#04201f;flex:1}
+.btn.p:hover{box-shadow:0 8px 24px -8px rgba(46,211,204,.9)}
+.btn.p[disabled]{background:#e3eeec;border-color:#e3eeec;color:#7c918f;cursor:not-allowed;box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.link{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:14px;align-self:center}
+.hint{margin-top:12px;text-align:center;color:var(--mute);font-size:13px}
+.err{margin-top:12px;color:#b3261e;font-size:14.5px;font-weight:600;min-height:20px}
+.hero-logo{width:54px;height:auto;color:var(--accent-d)}
+.final .done{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;animation:pop .6s var(--out) both}
+.final .done svg{width:34px;height:34px;stroke:#04201f;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.acts{display:grid;gap:12px;margin-top:22px}
+.acts .btn{width:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="top-r">
+    <a class="home" href="./" aria-label="Retour au site"><svg class="logo" viewBox="-1 -1 390 400" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z"/></svg>LCS</a>
+    <b id="count">0 / 8</b>
+    <span>Candidature 2026/2027</span>
+  </div>
+  <div class="track" role="progressbar" aria-label="Progression" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" id="pb"><div class="fill" id="fill"></div></div>
+</div></div>
+<main>
+  <div class="card" id="card" aria-live="polite"></div>
+  <p class="hint" id="hint"></p>
+  <input type="text" name="website" id="hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+</main>
+<script src="apply-data.js"></script>
+<script>
+(function(){
+  var DKEY='lcs-apply-draft-v1',IDKEY='lcs-apply-id-v1',DONEKEY='lcs-apply-done-v1',STEPKEY='lcs-apply-step-v1';
+  var F=APPLY.fields,N=F.length,state={},id=null;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+  try{state=JSON.parse(ls(DKEY)||'{}')||{}}catch(e){state={}}
+  function newId(){return (window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2,10)).toLowerCase()}
+  id=ls(IDKEY);if(!id||!/^[a-z0-9-]{8,64}$/.test(id)){id=newId();ls(IDKEY,id)}
+  var idx=ls(DONEKEY)?N:parseInt(ls(STEPKEY)||'-1',10);
+  if(isNaN(idx)||idx<-1||idx>N)idx=-1;
+  var card=document.getElementById('card'),hint=document.getElementById('hint');
+  var nextBtn,errBox,advT=null,sending=false;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function v(f){return String(state[f.id]||'').trim()}
+  function valid(f){
+    var s=v(f);if(!s)return false;
+    if(f.type==='tel')return s.replace(/\D/g,'').length>=8;
+    return true;
+  }
+  function count(){return F.filter(function(f){return v(f)!==''}).length}
+  function progress(){
+    var n=count();
+    document.getElementById('count').textContent=n+' / '+N;
+    document.getElementById('fill').style.width=(n/N*100)+'%';
+    document.getElementById('pb').setAttribute('aria-valuenow',n);
+  }
+  function changed(){ls(DKEY,JSON.stringify(state));progress();updateNext();if(errBox)errBox.textContent=''}
+  function updateNext(){
+    if(!nextBtn||idx<0||idx>=N)return;
+    nextBtn.disabled=!valid(F[idx]);
+  }
+  function setIdx(i,dir){idx=Math.max(-1,Math.min(N,i));if(!ls(DONEKEY))ls(STEPKEY,String(idx));render(dir);window.scrollTo({top:0,behavior:'smooth'})}
+  function go(d){
+    clearTimeout(advT);
+    if(d>0&&idx>=0&&idx<N&&!valid(F[idx])){return}
+    if(d>0&&idx===N-1)return submit();
+    setIdx(idx+d,d<0?'back':'fwd');
+  }
+  function field(f){
+    if(f.type==='radio'){
+      var box=el('div','pills');box.setAttribute('role','radiogroup');box.setAttribute('aria-label',f.label);
+      f.options.forEach(function(o){
+        var lb=el('label'),inp=document.createElement('input');inp.type='radio';inp.name=f.id;inp.value=o;inp.checked=state[f.id]===o;
+        inp.addEventListener('change',function(){state[f.id]=o;changed();clearTimeout(advT);advT=setTimeout(function(){go(1)},450)});
+        lb.appendChild(inp);lb.appendChild(el('span','',o));box.appendChild(lb);
+      });
+      return box;
+    }
+    var inp=f.type==='long'?document.createElement('textarea'):document.createElement('input');
+    inp.id='f-'+f.id;
+    if(f.type!=='long'){inp.type=f.type==='tel'?'tel':'text';if(f.type==='tel')inp.inputMode='tel'}
+    if(f.autocomplete)inp.autocomplete=f.autocomplete;
+    inp.setAttribute('aria-label',f.label);inp.setAttribute('aria-required','true');
+    inp.value=state[f.id]||'';
+    inp.addEventListener('input',function(){state[f.id]=inp.value;changed()});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&(f.type!=='long'||e.ctrlKey||e.metaKey)){e.preventDefault();go(1)}});
+    return inp;
+  }
+  function render(dir){
+    card.textContent='';nextBtn=null;errBox=null;hint.textContent='';
+    if(idx<0)return intro();
+    if(idx>=N)return final();
+    var f=F[idx],st=el('div','step'+(dir==='back'?' back':''));
+    st.appendChild(el('div','chip','Question '+(idx+1)+' / '+N));
+    st.appendChild(el('h2','',f.label));
+    st.appendChild(el('p','help','Réponse obligatoire.'));
+    var body=el('div','body');body.appendChild(field(f));
+    st.appendChild(body);
+    errBox=el('div','err');errBox.setAttribute('role','alert');st.appendChild(errBox);
+    var nav=el('div','nav');
+    if(idx>0){var b=el('button','btn','Retour');b.type='button';b.onclick=function(){go(-1)};nav.appendChild(b)}
+    nextBtn=el('button','btn p',idx===N-1?'Envoyer ma candidature':'Suivant');nextBtn.type='button';nextBtn.onclick=function(){go(1)};
+    nav.appendChild(nextBtn);st.appendChild(nav);card.appendChild(st);
+    updateNext();
+    hint.textContent=f.type==='long'?'Ctrl+Entrée pour continuer':'';
+    if(f.type!=='radio'&&window.matchMedia('(hover:hover)').matches){var i=card.querySelector('input:not(.hp),textarea');if(i)i.focus({preventScroll:true})}
+  }
+  function intro(){
+    var st=el('div','step');
+    var lg=document.createElementNS('http://www.w3.org/2000/svg','svg');lg.setAttribute('viewBox','-1 -1 390 400');lg.setAttribute('class','hero-logo');lg.setAttribute('aria-hidden','true');
+    lg.innerHTML=document.querySelector('.top-r .logo').innerHTML;st.appendChild(lg);
+    var h=el('h1');h.appendChild(document.createTextNode('Rejoins '));h.appendChild(el('em','','Les Créateurs Sociaux.'));st.appendChild(h);
+    st.appendChild(el('p','help','Tu rêves de vivre une vraie expérience étudiante, d’organiser des événements, de rencontrer des personnes passionnées et de développer tes compétences ? Les Créateurs Sociaux t’ouvrent leurs portes !'));
+    st.appendChild(el('p','secnote','Formulaire de recrutement 2026/2027. 8 questions, environ 5 minutes. Tes réponses sont enregistrées sur ton téléphone tant que tu n’as pas envoyé.'));
+    st.appendChild(el('div','body'));
+    var nav=el('div','nav');var started=count()>0;
+    var b=el('button','btn p',started?'Continuer':'Commencer');b.type='button';b.id='start';
+    b.onclick=function(){if(started){var i=0;for(;i<N;i++)if(!valid(F[i]))break;setIdx(Math.min(i,N-1),'fwd')}else setIdx(0,'fwd')};
+    nav.appendChild(b);st.appendChild(nav);
+    if(started){var c=el('button','link','Recommencer à zéro');c.type='button';c.onclick=function(){if(confirm('Effacer toutes tes réponses sur cet appareil ?')){[DKEY,STEPKEY].forEach(function(k){ls(k,null)});state={};setIdx(-1)}};st.appendChild(c)}
+    card.appendChild(st);
+  }
+  function final(){
+    var st=el('div','step final');
+    var d=el('div','done');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';st.appendChild(d);
+    var h=el('h2');h.appendChild(document.createTextNode('Merci, '));h.appendChild(el('em','','candidature envoyée.'));st.appendChild(h);
+    st.appendChild(el('p','help','Ta candidature a bien été transmise à l’équipe LCS. Suis @lcs.fegf sur Instagram : toutes les annonces y sont publiées en premier.'));
+    var acts=el('div','acts');
+    var ig=el('a','btn p','Voir Instagram');ig.href='https://www.instagram.com/lcs.fegf/';ig.target='_blank';ig.rel='noopener';
+    var home=el('a','btn','Retour au site');home.href='./';
+    acts.appendChild(ig);acts.appendChild(home);st.appendChild(acts);card.appendChild(st);
+    document.getElementById('count').textContent=N+' / '+N;document.getElementById('fill').style.width='100%';
+  }
+  function submit(){
+    if(sending)return;
+    for(var i=0;i<N;i++)if(!valid(F[i])){setIdx(i,'back');return}
+    sending=true;nextBtn.disabled=true;nextBtn.textContent='Envoi…';
+    var hp=document.getElementById('hp');
+    fetch('/api/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,website:hp?hp.value:'',answers:Object.fromEntries(F.map(function(f){return [f.id,v(f)]}))})})
+      .then(function(r){if(!r.ok)throw 0;ls(DONEKEY,'1');ls(DKEY,null);ls(STEPKEY,null);idx=N;render()})
+      .catch(function(){sending=false;nextBtn.disabled=false;nextBtn.textContent='Envoyer ma candidature';errBox.textContent='L’envoi a échoué. Vérifie ta connexion et réessaie. Tes réponses sont conservées.'});
+  }
+  progress();render();
+})();
+</script>
+</body>
+</html>

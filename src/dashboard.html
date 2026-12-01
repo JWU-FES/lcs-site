@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kit answers dashboard | Les Créateurs Sociaux</title>
+<title>LCS dashboard | Les Créateurs Sociaux</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#061211">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -15,21 +15,25 @@
 body{margin:0;background:var(--deep);color:var(--milk);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.45}
 main{max-width:860px;margin:0 auto;padding:24px 16px 80px}
 h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.04em;margin:0 0 4px}
-.sub{color:var(--mute);margin:0 0 20px}
-input[type=password]{width:100%;min-height:52px;background:#061211;color:var(--milk);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px}
+.sub{color:var(--mute);margin:0 0 18px}
+input[type=password],input[type=search]{width:100%;min-height:50px;background:#061211;color:var(--milk);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px}
 input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:0 18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:0 18px;text-decoration:none}
 .btn.p{background:var(--accent);color:#04201f}
 .btn.d{border-color:rgba(255,120,120,.6);color:#ff9d9d}
-.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn:focus-visible,.tab:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .login{max-width:420px;margin:12vh auto 0;display:grid;gap:12px}
 .err{color:#ff9d9d;min-height:20px;font-size:14px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;margin:6px 0 4px}
+.tab{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--accent);color:#04201f}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
-.stat b{display:block;font-size:30px;letter-spacing:-.04em}
+.stat b{display:block;font-size:26px;letter-spacing:-.03em;overflow-wrap:anywhere}
 .stat span{color:var(--mute);font-size:13.5px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.tools .grow{flex:1;color:var(--mute);font-size:13.5px}
+.tools .grow{flex:1;color:var(--mute);font-size:13.5px;min-width:120px}
+.search{margin-bottom:12px}
 .resp{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
 .resp summary{list-style:none;cursor:pointer;padding:16px;display:grid;gap:8px}
 .resp summary::-webkit-details-marker{display:none}
@@ -38,7 +42,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .top small{color:var(--mute);white-space:nowrap}
 .mini{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
 .mini i{display:block;height:100%;background:var(--accent)}
-.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13.5px}
+.meta{display:flex;justify-content:space-between;gap:10px;color:var(--mute);font-size:13.5px;flex-wrap:wrap}
 .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--line)}
 .badge.done{background:var(--accent);color:#04201f;border-color:var(--accent)}
 .body{padding:0 16px 16px;border-top:1px solid var(--line)}
@@ -53,16 +57,20 @@ dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 <body>
 <main>
   <form class="login" id="login">
-    <h1>Kit answers</h1>
+    <h1>LCS dashboard</h1>
     <p class="sub">Enter the dashboard password.</p>
-    <label class="sr" for="pw" style="position:absolute;left:-9999px">Password</label>
+    <label for="pw" style="position:absolute;left:-9999px">Password</label>
     <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
     <button class="btn p" type="submit">Open dashboard</button>
     <div class="err" id="err" role="alert"></div>
   </form>
   <section id="dash" hidden>
-    <h1>Kit answers</h1>
-    <p class="sub">Every response arrives here as people type, complete or not.</p>
+    <h1>LCS dashboard</h1>
+    <p class="sub" id="lede"></p>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-apps" aria-selected="true" type="button">Applications</button>
+      <button class="tab" role="tab" id="t-kit" aria-selected="false" type="button">Kit answers</button>
+    </div>
     <div class="stats" id="stats"></div>
     <div class="tools">
       <button class="btn p" id="csv" type="button">Export CSV</button>
@@ -70,82 +78,155 @@ dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
       <button class="btn" id="out" type="button">Lock</button>
       <span class="grow" id="upd"></span>
     </div>
+    <div class="search"><label for="q" style="position:absolute;left:-9999px">Search</label><input id="q" type="search" placeholder="Search name, phone, department, answers…"></div>
     <div id="list"></div>
   </section>
 </main>
 <script src="kit-data.js"></script>
+<script src="apply-data.js"></script>
 <script>
 (function(){
-  var K=window.KIT,pw=null,timer=null;
+  var K=window.KIT,A=window.APPLY,pw=null,timer=null,mode='apps';
+  var data={apps:[],kit:[]};
   function $(i){return document.getElementById(i)}
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  try{pw=sessionStorage.getItem('lcs-dash-pw')}catch(e){}
+  try{pw=sessionStorage.getItem('lcs-dash-pw');mode=sessionStorage.getItem('lcs-dash-tab')||'apps'}catch(e){}
   function api(path,opt){opt=opt||{};opt.headers={Authorization:'Bearer '+pw};return fetch(path,opt)}
   function ago(iso){
     var s=Math.max(0,(Date.now()-new Date(iso))/1000);
     if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';
     if(s<86400)return Math.floor(s/3600)+' h ago';return Math.floor(s/86400)+' d ago';
   }
-  function who(r){var a=r.answers||{};return K.val(a,'q15')||K.val(a,'q1')||'Anonymous'}
-  var rows=[];
-  function render(){
-    var n=rows.length,sum=0,full=0;
-    rows.forEach(function(r){var c=K.answered(r.answers||{});sum+=c;if(c>=K.total)full++});
-    var st=$('stats');st.textContent='';
-    [[n,'responses'],[full,'fully answered'],[n?Math.round(sum/n/K.total*100)+'%':'0%','average completion'],[n?ago(rows[0].updated):'-','last activity']].forEach(function(x){
-      var d=el('div','stat');d.appendChild(el('b','',String(x[0])));d.appendChild(el('span','',x[1]));st.appendChild(d)});
-    var list=$('list');list.textContent='';
-    if(!n){list.appendChild(el('p','empty','No answers yet. Share the questionnaire link and they will appear here.'));return}
-    rows.forEach(function(r){
-      var a=r.answers||{},c=K.answered(a);
-      var det=el('details','resp'),sm=el('summary');
-      var top=el('div','top');top.appendChild(el('b','',who(r)));top.appendChild(el('small','',ago(r.updated)));sm.appendChild(top);
-      var mini=el('div','mini'),i=el('i');i.style.width=(c/K.total*100)+'%';mini.appendChild(i);sm.appendChild(mini);
-      var meta=el('div','meta');meta.appendChild(el('span','',c+' / '+K.total+' answered'));
-      meta.appendChild(el('span',c>=K.total?'badge done':'badge',c>=K.total?'Complete':'In progress'));sm.appendChild(meta);
-      det.appendChild(sm);
-      var body=el('div','body'),dl=el('dl');
-      var any=false;
-      K.fields.forEach(function(f){var v=K.val(a,f.id);if(!v)return;any=true;dl.appendChild(el('dt','',f.short));dl.appendChild(el('dd','',v))});
-      if(!any)dl.appendChild(el('dd','','Opened the form, no answers yet.'));
-      body.appendChild(dl);
-      var acts=el('div','acts');
-      var cp=el('button','btn','Copy');cp.type='button';cp.onclick=function(){navigator.clipboard.writeText(K.format(a)).then(function(){cp.textContent='Copied'})};
-      var dlb=el('button','btn','Download .txt');dlb.type='button';dlb.onclick=function(){save(K.format(a),'lcs-kit-'+r.id.slice(0,8)+'.txt','text/plain')};
-      var rm=el('button','btn d','Delete');rm.type='button';rm.onclick=function(){
-        if(!confirm('Delete this response permanently?'))return;
-        api('/api/responses?id='+encodeURIComponent(r.id),{method:'DELETE'}).then(load)};
-      acts.appendChild(cp);acts.appendChild(dlb);acts.appendChild(rm);body.appendChild(acts);
-      det.appendChild(body);list.appendChild(det);
-    });
-  }
+  function when(iso){try{return new Date(iso).toLocaleString()}catch(e){return iso}}
   function save(text,name,type){
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
     a.download=name;document.body.appendChild(a);a.click();a.remove();
   }
+  function csvCell(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+  function waLink(phone){
+    var d=String(phone||'').replace(/\D/g,'');
+    if(/^0\d{9}$/.test(d))d='212'+d.slice(1);   /* Moroccan local format 06…/07… */
+    if(d.indexOf('00')===0)d=d.slice(2);
+    return d.length>=8?'https://wa.me/'+d:null;
+  }
+  function appText(a){return ['LCS application',''].concat(A.fields.map(function(f){return f.short+': '+(a[f.id]||'')})).join('\n')}
+  function matches(r,q){
+    if(!q)return true;
+    var a=r.answers||{},hay=Object.keys(a).map(function(k){return Array.isArray(a[k])?a[k].join(' '):a[k]}).join(' ').toLowerCase();
+    return hay.indexOf(q)>-1;
+  }
+  function stat(st,v,l){var d=el('div','stat');d.appendChild(el('b','',String(v)));d.appendChild(el('span','',l));st.appendChild(d)}
+  function delBtn(r,type){
+    var rm=el('button','btn d','Delete');rm.type='button';rm.onclick=function(){
+      if(!confirm('Delete this '+(type==='applications'?'application':'response')+' permanently?'))return;
+      api('/api/responses?type='+type+'&id='+encodeURIComponent(r.id),{method:'DELETE'}).then(load)};
+    return rm;
+  }
+  function copyBtn(text){var b=el('button','btn','Copy');b.type='button';b.onclick=function(){navigator.clipboard.writeText(text).then(function(){b.textContent='Copied'})};return b}
+
+  function render(){
+    $('t-apps').setAttribute('aria-selected',String(mode==='apps'));
+    $('t-kit').setAttribute('aria-selected',String(mode==='kit'));
+    $('t-apps').textContent='Applications ('+data.apps.length+')';
+    $('t-kit').textContent='Kit answers ('+data.kit.length+')';
+    $('lede').textContent=mode==='apps'?'Recruitment applications sent from the website form.':'Sponsorship kit answers. They arrive as people type, complete or not.';
+    var q=$('q').value.trim().toLowerCase();
+    return mode==='apps'?renderApps(q):renderKit(q);
+  }
+
+  function renderApps(q){
+    var rows=data.apps,st=$('stats');st.textContent='';
+    var week=rows.filter(function(r){return Date.now()-new Date(r.created)<7*864e5}).length;
+    var dep={};rows.forEach(function(r){var d=(r.answers||{}).a6;if(d)dep[d]=(dep[d]||0)+1});
+    var top=Object.keys(dep).sort(function(a,b){return dep[b]-dep[a]})[0];
+    stat(st,rows.length,'applications');stat(st,week,'in the last 7 days');
+    stat(st,top?top+' ('+dep[top]+')':'-','most requested department');stat(st,rows.length?ago(rows[0].created):'-','latest application');
+    var list=$('list');list.textContent='';
+    var shown=rows.filter(function(r){return matches(r,q)});
+    if(!shown.length){list.appendChild(el('p','empty',rows.length?'No application matches your search.':'No applications yet. They will appear here as soon as someone applies on the website.'));return}
+    shown.forEach(function(r){
+      var a=r.answers||{};
+      var det=el('details','resp'),sm=el('summary');
+      var t=el('div','top');t.appendChild(el('b','',a.a1||'No name'));t.appendChild(el('small','',ago(r.created)));sm.appendChild(t);
+      var meta=el('div','meta');meta.appendChild(el('span','badge done',a.a6||'-'));meta.appendChild(el('span','',a.a3||''));sm.appendChild(meta);
+      det.appendChild(sm);
+      var body=el('div','body'),dl=el('dl');
+      A.fields.forEach(function(f){dl.appendChild(el('dt','',f.short));dl.appendChild(el('dd','',a[f.id]||'-'))});
+      dl.appendChild(el('dt','','Submitted'));dl.appendChild(el('dd','',when(r.created)));
+      body.appendChild(dl);
+      var acts=el('div','acts');
+      var wl=waLink(a.a2);if(wl){var w=el('a','btn p','WhatsApp');w.href=wl;w.target='_blank';w.rel='noopener';acts.appendChild(w)}
+      acts.appendChild(copyBtn(appText(a)));acts.appendChild(delBtn(r,'applications'));
+      body.appendChild(acts);det.appendChild(body);list.appendChild(det);
+    });
+  }
+
+  function renderKit(q){
+    var rows=data.kit,n=rows.length,sum=0,full=0,st=$('stats');st.textContent='';
+    rows.forEach(function(r){var c=K.answered(r.answers||{});sum+=c;if(c>=K.total)full++});
+    stat(st,n,'responses');stat(st,full,'fully answered');
+    stat(st,n?Math.round(sum/n/K.total*100)+'%':'0%','average completion');stat(st,n?ago(rows[0].updated):'-','last activity');
+    var list=$('list');list.textContent='';
+    var shown=rows.filter(function(r){return matches(r,q)});
+    if(!shown.length){list.appendChild(el('p','empty',n?'No response matches your search.':'No answers yet. Share the questionnaire link and they will appear here.'));return}
+    shown.forEach(function(r){
+      var a=r.answers||{},c=K.answered(a);
+      var det=el('details','resp'),sm=el('summary');
+      var t=el('div','top');t.appendChild(el('b','',K.val(a,'q15')||K.val(a,'q1')||'Anonymous'));t.appendChild(el('small','',ago(r.updated)));sm.appendChild(t);
+      var mini=el('div','mini'),i=el('i');i.style.width=(c/K.total*100)+'%';mini.appendChild(i);sm.appendChild(mini);
+      var meta=el('div','meta');meta.appendChild(el('span','',c+' / '+K.total+' answered'));
+      meta.appendChild(el('span',c>=K.total?'badge done':'badge',c>=K.total?'Complete':'In progress'));sm.appendChild(meta);
+      det.appendChild(sm);
+      var body=el('div','body'),dl=el('dl'),any=false;
+      K.fields.forEach(function(f){var v=K.val(a,f.id);if(!v)return;any=true;dl.appendChild(el('dt','',f.short));dl.appendChild(el('dd','',v))});
+      if(!any)dl.appendChild(el('dd','','Opened the form, no answers yet.'));
+      body.appendChild(dl);
+      var acts=el('div','acts');
+      acts.appendChild(copyBtn(K.format(a)));
+      var dlb=el('button','btn','Download .txt');dlb.type='button';dlb.onclick=function(){save(K.format(a),'lcs-kit-'+r.id.slice(0,8)+'.txt','text/plain')};
+      acts.appendChild(dlb);acts.appendChild(delBtn(r,'kit'));
+      body.appendChild(acts);det.appendChild(body);list.appendChild(det);
+    });
+  }
+
   function csv(){
-    var q=function(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
-    var head=['id','started','last updated','answered'].concat(K.fields.map(function(f){return f.short}));
-    var out=[head.map(q).join(',')];
-    rows.forEach(function(r){var a=r.answers||{};out.push([r.id,r.created,r.updated,K.answered(a)].concat(K.fields.map(function(f){return K.val(a,f.id)})).map(q).join(','))});
-    save('﻿'+out.join('\r\n'),'lcs-kit-answers.csv','text/csv');
+    var head,out,rows;
+    if(mode==='apps'){
+      rows=data.apps;head=['id','submitted'].concat(A.fields.map(function(f){return f.short}));
+      out=[head.map(csvCell).join(',')];
+      rows.forEach(function(r){var a=r.answers||{};out.push([r.id,r.created].concat(A.fields.map(function(f){return a[f.id]||''})).map(csvCell).join(','))});
+      save('﻿'+out.join('\r\n'),'lcs-applications.csv','text/csv');
+    }else{
+      rows=data.kit;head=['id','started','last updated','answered'].concat(K.fields.map(function(f){return f.short}));
+      out=[head.map(csvCell).join(',')];
+      rows.forEach(function(r){var a=r.answers||{};out.push([r.id,r.created,r.updated,K.answered(a)].concat(K.fields.map(function(f){return K.val(a,f.id)})).map(csvCell).join(','))});
+      save('﻿'+out.join('\r\n'),'lcs-kit-answers.csv','text/csv');
+    }
   }
   function show(on){$('login').hidden=on;$('dash').hidden=!on}
-  function load(){
-    return api('/api/responses').then(function(r){
-      if(r.status===401){throw new Error('auth')}
+  function fetchType(t){
+    return api('/api/responses?type='+t).then(function(r){
+      if(r.status===401)throw new Error('auth');
       if(!r.ok)throw new Error('server');
       return r.json();
-    }).then(function(j){
-      rows=j.responses||[];show(true);render();$('upd').textContent='Updated '+new Date().toLocaleTimeString();
+    }).then(function(j){return j.responses||[]});
+  }
+  function load(){
+    return Promise.all([fetchType('applications'),fetchType('kit')]).then(function(res){
+      data.apps=res[0];data.kit=res[1];show(true);render();
+      $('upd').textContent='Updated '+new Date().toLocaleTimeString();
       clearInterval(timer);timer=setInterval(load,30000);
     }).catch(function(e){
       clearInterval(timer);
       if(e.message==='auth'){show(false);try{sessionStorage.removeItem('lcs-dash-pw')}catch(x){}pw=null;$('err').textContent='Wrong password.'}
-      else $('err').textContent=$('dash').hidden?'Could not reach the server. Try again.':'';
-      if(e.message!=='auth'&&!$('dash').hidden)$('upd').textContent='Could not refresh. Retrying…';
+      else if($('dash').hidden)$('err').textContent='Could not reach the server. Try again.';
+      else $('upd').textContent='Could not refresh. Retrying…';
     });
   }
+  function setMode(m){mode=m;try{sessionStorage.setItem('lcs-dash-tab',m)}catch(x){}render()}
+  $('t-apps').onclick=function(){setMode('apps')};
+  $('t-kit').onclick=function(){setMode('kit')};
+  $('q').addEventListener('input',render);
   $('login').addEventListener('submit',function(e){
     e.preventDefault();pw=$('pw').value;$('err').textContent='';
     try{sessionStorage.setItem('lcs-dash-pw',pw)}catch(x){}

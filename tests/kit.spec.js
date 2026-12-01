@@ -38,9 +38,10 @@ test('kit form: partial answers autosave, reach dashboard, WhatsApp link', async
   await expect(page.locator('#err')).toHaveText('Wrong password.');
   await page.fill('#pw', pw); await page.click('#login button');
   await expect(page.locator('#dash')).toBeVisible();
+  await page.click('#t-kit');
   await expect(page.locator('.resp', { hasText: 'E2E test destination' })).toHaveCount(1);
   await page.locator('.resp summary', { hasText: 'E2E test destination' }).click();
   await expect(page.locator('.resp[open] dd', { hasText: 'Yes, first edition' })).toBeVisible();
   expect(errors).toEqual([]);
-  for (const rid of [id, 'test-partial-0001']) await request.delete('./api/responses?id=' + rid, { headers: { Authorization: 'Bearer ' + pw } });
+  for (const rid of [id, 'test-partial-0001']) await request.delete('./api/responses?type=kit&id=' + rid, { headers: { Authorization: 'Bearer ' + pw } });
 });

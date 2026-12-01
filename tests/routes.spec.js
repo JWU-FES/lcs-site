@@ -90,11 +90,14 @@ if (!live) {
         if (!found) bad.push(h);
       } else if (/^https?:/.test(h)) {
         try { new URL(h); } catch { bad.push(h); }
+      } else if (h === 'apply.html') {
+        continue;
       } else if (!/^(mailto:|tel:)/.test(h)) bad.push(h);
     }
     expect(bad, 'broken links').toEqual([]);
     expect([...hrefs].some(h => h.includes('instagram.com/lcs.fegf'))).toBe(true);
-    expect([...hrefs].some(h => h.startsWith('https://docs.google.com/forms/'))).toBe(true);
+    expect([...hrefs].some(h => h.startsWith('https://docs.google.com/forms/')), 'Google Form links must be gone').toBe(false);
+    expect(hrefs.has('apply.html'), 'links to the on-site application form').toBe(true);
   });
 
   test('content guard: forbidden content must not appear', async () => {
