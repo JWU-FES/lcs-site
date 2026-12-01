@@ -5,82 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sponsorship kit questions | Les Créateurs Sociaux</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#061211">
+<meta name="theme-color" content="#f3f8f7">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--accent:#2ED3CC;--deep:#061211;--card:#0b1f1e;--line:rgba(233,244,242,.14);--milk:#e9f4f2;--mute:#9db8b5;--serif:"Fraunces","Iowan Old Style",Georgia,serif}
+:root{--accent:#2ED3CC;--accent-d:#0A7C7A;--ink:#0b1f1e;--mute:#5b6f6d;--bg:#f3f8f7;--card:#fff;--line:#d9e6e4;--serif:"Fraunces","Iowan Old Style",Georgia,serif;--out:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--deep);color:var(--milk);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;line-height:1.45}
-a{color:var(--accent)}
-.bar{position:sticky;top:0;z-index:10;background:rgba(6,18,17,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 16px}
-.bar-in{max-width:680px;margin:0 auto}
-.bar-t{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
-.bar-t span:last-child{color:var(--mute);font-weight:500}
-.track{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
-.fill{height:100%;width:0;background:var(--accent);transition:width .3s}
-main{max-width:680px;margin:0 auto;padding:28px 16px 80px}
-.hero{padding:12px 0 24px}
-.hero svg{width:44px;height:auto;color:var(--accent)}
-h1{font-size:clamp(34px,8vw,48px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 10px}
-h1 em{font-family:var(--serif);font-weight:500;color:var(--accent)}
-.lede{color:var(--mute);font-size:17px;margin:0}
-.note{margin-top:16px;padding:12px 14px;border:1px dashed rgba(46,211,204,.5);border-radius:14px;font-size:14.5px;color:var(--milk)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin-top:18px}
-.card h2{margin:0;font-size:24px;letter-spacing:-.03em}
-.card .eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
-.card .sub{margin:6px 0 0;color:var(--mute);font-size:15px}
-.q{margin-top:22px}
-.q label.l,.q .l{display:block;font-weight:600;font-size:16.5px}
-.q .h{display:block;color:var(--mute);font-size:14px;margin-top:2px}
-input[type=text],input[type=tel],input[type=email],input[type=number],textarea{width:100%;margin-top:10px;background:#061211;color:var(--milk);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:16px;min-height:52px}
-textarea{min-height:110px;resize:vertical}
-input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
-.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.row .l{font-size:14px;font-weight:500;color:var(--mute);margin-top:10px}
-.row input{margin-top:6px}
-.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-.pills label{position:relative}
-.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
-.pills span{display:flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:15.5px;font-weight:500;background:#061211;transition:background .2s,color .2s,border-color .2s}
-.pills input:checked+span{background:var(--accent);color:#04201f;border-color:var(--accent);font-weight:600}
-.pills input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.actions{margin-top:26px;display:grid;gap:12px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:16.5px;font-weight:600;cursor:pointer;text-decoration:none;padding:0 22px}
-.btn.p{background:var(--accent);color:#04201f}
-.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.status{margin-top:14px;text-align:center;color:var(--mute);font-size:14px;min-height:20px}
-.clear{margin-top:8px;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:12px}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;line-height:1.45;background:var(--bg);overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);pointer-events:none}
+body::before{width:420px;height:420px;background:rgba(46,211,204,.28);top:-140px;right:-120px}
+body::after{width:380px;height:380px;background:rgba(10,124,122,.14);bottom:-140px;left:-120px}
+.top{position:sticky;top:0;z-index:10;background:rgba(243,248,247,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 16px 10px}
+.top-in{max-width:640px;margin:0 auto}
+.top-r{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;margin-bottom:9px}
+.top-r .logo{width:26px;height:auto;color:var(--accent-d)}
+.top-r span{color:var(--mute);font-weight:500}
+.track{height:8px;background:#dcebe9;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#7ff0ea);border-radius:9px;transition:width .5s var(--out)}
+main{max-width:640px;margin:0 auto;padding:18px 16px 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px 20px 20px;box-shadow:0 1px 0 #fff inset,0 18px 50px -24px rgba(10,60,58,.28);min-height:430px;display:flex;flex-direction:column}
+.step{display:flex;flex-direction:column;flex:1;animation:in .45s var(--out) both}
+.step.back{animation-name:inb}
+@keyframes in{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
+.chip{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-d);background:#e3f6f5;border-radius:999px;padding:6px 12px}
+.chip i{font-style:normal;color:var(--mute);font-weight:600}
+h1,h2{margin:18px 0 0;font-size:clamp(28px,7vw,38px);line-height:1.08;letter-spacing:-.04em;font-weight:800}
+h1 em,h2 em{font-family:var(--serif);font-weight:500;color:var(--accent-d)}
+.help{margin:10px 0 0;color:var(--mute);font-size:16px}
+.secnote{margin:12px 0 0;font-size:14px;color:var(--accent-d);font-weight:500}
+.body{margin-top:22px;flex:1}
+input[type=text],input[type=tel],input[type=email],textarea{width:100%;background:#f7fbfa;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:16px;font:inherit;font-size:18px;min-height:58px;transition:border-color .2s,box-shadow .2s,background .2s}
+textarea{min-height:160px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 5px rgba(46,211,204,.2)}
+.nums{display:grid;gap:14px}
+@media(min-width:520px){.nums{grid-template-columns:repeat(3,1fr)}}
+.nums label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.pills{display:grid;gap:10px}
+.pills label{position:relative;display:block}
+.pills input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills span{display:flex;align-items:center;gap:12px;min-height:58px;padding:12px 18px;border:2px solid var(--line);border-radius:18px;font-size:17px;font-weight:600;background:#f7fbfa;transition:transform .15s,background .2s,border-color .2s,box-shadow .2s}
+.pills span::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #b8cfcc;background:#fff;transition:all .2s}
+.pills.check span::before{border-radius:7px}
+.pills label:hover span{border-color:var(--accent)}
+.pills input:active+span{transform:scale(.985)}
+.pills input:checked+span{background:#e3f6f5;border-color:var(--accent);box-shadow:0 0 0 4px rgba(46,211,204,.18)}
+.pills input:checked+span::before{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062a28' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/80% no-repeat;border-color:var(--accent)}
+.pills input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.nav{display:flex;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-size:17px;font-weight:700;cursor:pointer;padding:0 24px;text-decoration:none;transition:transform .15s,box-shadow .25s,background .2s,border-color .2s}
+.btn:hover{border-color:var(--accent)}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#04201f;flex:1}
+.btn.p:hover{box-shadow:0 8px 24px -8px rgba(46,211,204,.9)}
+.btn.skip{background:transparent;color:var(--mute);border-color:var(--line)}
+.btn.p.skip{background:#fff;color:var(--ink);border-color:var(--line);flex:1}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn[hidden]{display:none}
+.link{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:14px;align-self:center}
+.hint{margin-top:12px;text-align:center;color:var(--mute);font-size:13px}
+.hero-logo{width:54px;height:auto;color:var(--accent-d)}
+.final .done{width:64px;height:64px;border-radius:50%;background:var(--accent);display:grid;place-items:center;animation:pop .6s var(--out) both}
+.final .done svg{width:34px;height:34px;stroke:#04201f;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.acts{display:grid;gap:12px;margin-top:20px}
+.acts .btn{width:100%}
+.status{margin-top:14px;text-align:center;color:var(--accent-d);font-size:14px;font-weight:600;min-height:20px}
+.rev{margin-top:22px;border-top:1px solid var(--line)}
+.rev h3{margin:18px 0 6px;font-size:15px;color:var(--mute);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ri{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.ri b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.ri div{overflow-wrap:anywhere;white-space:pre-wrap;font-size:16px}
+.ri button{flex:none;background:#e3f6f5;color:var(--accent-d);border:0;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;min-height:36px}
+.miss{margin-top:16px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="bar"><div class="bar-in">
-  <div class="bar-t"><span id="count">0 / 31 answered</span><span>All questions are optional</span></div>
+<div class="top"><div class="top-in">
+  <div class="top-r">
+    <svg class="logo" viewBox="-1 -1 390 400" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z"/></svg>
+    <b id="count">0 / 31 answered</b>
+    <span>All optional</span>
+  </div>
   <div class="track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="31" aria-valuenow="0" id="pb"><div class="fill" id="fill"></div></div>
 </div></div>
 <main>
-  <header class="hero">
-    <svg viewBox="-1 -1 390 400" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z"/></svg>
-    <h1>Sponsorship kit: <em>your answers.</em></h1>
-    <p class="lede">Help us finish the sponsorship kit. Answer what you can, skip the rest. Rough figures are fine.</p>
-    <p class="note">Your answers are saved on this phone and sent to the LCS team as you type, so a half-filled form still reaches us. You can come back later and carry on. Please send photos in a separate message.</p>
-  </header>
-  <form id="f" autocomplete="off" novalidate></form>
-  <div class="actions">
-    <a class="btn p" id="wa" href="#" target="_blank" rel="noopener">Send by WhatsApp</a>
-    <button class="btn" type="button" id="copy">Copy answers</button>
-    <button class="btn" type="button" id="dl">Download .txt</button>
-  </div>
-  <p class="status" id="status" role="status" aria-live="polite"></p>
-  <div style="text-align:center"><button class="clear" type="button" id="clear">Clear my answers on this device</button></div>
+  <div class="card" id="card" aria-live="polite"></div>
+  <p class="hint" id="hint"></p>
+  <p class="status" id="status" role="status"></p>
 </main>
 <script src="kit-data.js"></script>
 <script>
 (function(){
-  var KEY='lcs-kit-answers-v1', IDKEY='lcs-kit-id-v1';
-  var state={};
-  var id=null;
+  var KEY='lcs-kit-answers-v1',IDKEY='lcs-kit-id-v1',STEPKEY='lcs-kit-step-v1';
+  var state={},id=null;
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   try{state=JSON.parse(ls(KEY)||'{}')||{}}catch(e){state={}}
   id=ls(IDKEY);
@@ -88,84 +109,29 @@ input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;bo
     id=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2,10)).toLowerCase();
     ls(IDKEY,id);
   }
-  var f=document.getElementById('f');
-  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function field(q){
-    var uid='f-'+q.id,w=document.createDocumentFragment();
-    if(q.type==='radio'||q.type==='check'){
-      var box=el('div','pills');box.setAttribute('role',q.type==='radio'?'radiogroup':'group');box.setAttribute('aria-labelledby','l-'+q.id);
-      q.options.forEach(function(o,i){
-        var lb=el('label'),inp=document.createElement('input');
-        inp.type=q.type==='radio'?'radio':'checkbox';inp.name=q.id;inp.value=o;
-        var cur=state[q.id];
-        inp.checked=q.type==='radio'?cur===o:Array.isArray(cur)&&cur.indexOf(o)>-1;
-        inp.addEventListener('change',function(){
-          if(q.type==='radio')state[q.id]=o;
-          else{state[q.id]=[].slice.call(box.querySelectorAll('input:checked')).map(function(x){return x.value})}
-          changed();
-        });
-        // radios can be unselected by tapping again
-        if(q.type==='radio')inp.addEventListener('click',function(){if(inp.dataset.was==='1'){inp.checked=false;delete state[q.id];changed()}[].forEach.call(box.querySelectorAll('input'),function(x){x.dataset.was=x.checked?'1':'0'})});
-        if(inp.checked)inp.dataset.was='1';
-        lb.appendChild(inp);lb.appendChild(el('span','',o));box.appendChild(lb);
-      });
-      return box;
-    }
-    var inp=q.type==='long'?document.createElement('textarea'):document.createElement('input');
-    inp.id=uid;
-    if(q.type==='number'){inp.type='text';inp.inputMode='numeric';inp.pattern='[0-9]*'}
-    else if(q.type!=='long'){inp.type=q.inputmode==='email'?'email':q.inputmode==='tel'?'tel':'text';if(q.inputmode)inp.inputMode=q.inputmode;}
-    if(q.autocomplete)inp.autocomplete=q.autocomplete;
-    if(q.placeholder)inp.placeholder=q.placeholder;
-    inp.value=state[q.id]||'';
-    inp.addEventListener('input',function(){
-      if(q.type==='number')inp.value=inp.value.replace(/[^\d.,\s]/g,'');
-      state[q.id]=inp.value;changed();
-    });
-    return inp;
-  }
-  KIT.sections.forEach(function(s,i){
-    var card=el('section','card');
-    card.appendChild(el('div','eyebrow','Section '+(i+1)+' of '+KIT.sections.length));
-    card.appendChild(el('h2','',s.title));
-    if(s.note)card.appendChild(el('p','sub',s.note));
-    s.qs.forEach(function(q){
-      var d=el('div','q');
-      if(q.type==='numbers'){
-        var hd=el('span','l',q.label);hd.id='l-'+q.id;d.appendChild(hd);
-        if(q.help)d.appendChild(el('span','h',q.help));
-        var row=el('div','row');
-        q.fields.forEach(function(sf){
-          var c=el('div'),lb=el('label','l',sf.label);lb.htmlFor='f-'+sf.id;c.appendChild(lb);c.appendChild(field(sf));row.appendChild(c);
-        });
-        d.appendChild(row);
-      }else if(q.type==='radio'||q.type==='check'){
-        var hd2=el('span','l',q.label);hd2.id='l-'+q.id;d.appendChild(hd2);
-        if(q.help)d.appendChild(el('span','h',q.help));
-        d.appendChild(field(q));
-      }else{
-        var lb2=el('label','l',q.label);lb2.htmlFor='f-'+q.id;d.appendChild(lb2);
-        if(q.help)d.appendChild(el('span','h',q.help));
-        d.appendChild(field(q));
-      }
-      card.appendChild(d);
-    });
-    f.appendChild(card);
-  });
+  /* steps: one per question */
+  var steps=[];
+  KIT.sections.forEach(function(s,si){s.qs.forEach(function(q,qi){steps.push({q:q,s:s,si:si,qi:qi,n:s.qs.length})})});
+  var N=steps.length; /* 29 */
+  var idx=parseInt(ls(STEPKEY)||'-1',10);
+  if(isNaN(idx)||idx<-1||idx>N)idx=-1;
+  var card=document.getElementById('card'),status=document.getElementById('status'),hint=document.getElementById('hint');
+  var dirty=false,sendT=null,advT=null;
 
-  var status=document.getElementById('status'),sendT=null,dirty=false;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function isDone(q){return q.type==='numbers'?q.fields.some(function(f){return KIT.val(state,f.id)!==''}):KIT.val(state,q.id)!==''}
+
+  /* ---- progress + sync ---- */
   function progress(){
     var n=KIT.answered(state);
     document.getElementById('count').textContent=n+' / '+KIT.total+' answered';
     document.getElementById('fill').style.width=(n/KIT.total*100)+'%';
     document.getElementById('pb').setAttribute('aria-valuenow',n);
-    var txt=KIT.format(state);
-    document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
   }
   function payload(){return JSON.stringify({id:id,answers:state})}
   function send(){
     dirty=false;
-    if(!KIT.answered(state)&&!ls('lcs-kit-sent')){return}
+    if(!KIT.answered(state)&&!ls('lcs-kit-sent'))return;
     fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:payload(),keepalive:true})
       .then(function(r){if(!r.ok)throw 0;ls('lcs-kit-sent','1');status.textContent='Saved and sent to the LCS team.'})
       .catch(function(){dirty=true;status.textContent='Saved on this phone. We’ll send it when you’re back online.'});
@@ -173,32 +139,170 @@ input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;bo
   function changed(){
     ls(KEY,JSON.stringify(state));progress();dirty=true;status.textContent='Saving…';
     clearTimeout(sendT);sendT=setTimeout(send,1500);
+    updateNext();
   }
   window.addEventListener('online',function(){if(dirty)send()});
   document.addEventListener('visibilitychange',function(){
-    if(document.visibilityState==='hidden'&&dirty&&navigator.sendBeacon){
-      navigator.sendBeacon('/api/submit',new Blob([payload()],{type:'application/json'}));dirty=false;
-    }
+    if(document.visibilityState==='hidden'&&dirty&&navigator.sendBeacon){navigator.sendBeacon('/api/submit',new Blob([payload()],{type:'application/json'}));dirty=false}
   });
-  function text(){return KIT.format(state)}
-  document.getElementById('copy').addEventListener('click',function(){
-    var t=text();
-    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){status.textContent='Answers copied.'}).catch(function(){
-      var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
-      try{document.execCommand('copy');status.textContent='Answers copied.'}catch(e){status.textContent='Could not copy. Use Download instead.'}
-      ta.remove();
+
+  /* ---- inputs ---- */
+  function textField(f,q){
+    var inp=f.type==='long'?document.createElement('textarea'):document.createElement('input');
+    inp.id='f-'+f.id;
+    if(f.type==='number'){inp.type='text';inp.inputMode='numeric';inp.pattern='[0-9]*'}
+    else if(f.type!=='long'){inp.type=f.inputmode==='email'?'email':f.inputmode==='tel'?'tel':'text';if(f.inputmode)inp.inputMode=f.inputmode}
+    if(f.autocomplete)inp.autocomplete=f.autocomplete;
+    if(f.placeholder)inp.placeholder=f.placeholder;
+    inp.setAttribute('aria-label',f.label);
+    inp.value=state[f.id]||'';
+    inp.addEventListener('input',function(){
+      if(f.type==='number')inp.value=inp.value.replace(/[^\d.,\s]/g,'');
+      state[f.id]=inp.value;changed();
     });
-  });
-  document.getElementById('dl').addEventListener('click',function(){
-    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain;charset=utf-8'}));
-    a.download='lcs-sponsorship-kit-answers.txt';document.body.appendChild(a);a.click();a.remove();
-  });
-  document.getElementById('clear').addEventListener('click',function(){
+    inp.addEventListener('keydown',function(e){
+      if(e.key==='Enter'&&(f.type!=='long'||e.ctrlKey||e.metaKey)){e.preventDefault();go(1)}
+    });
+    return inp;
+  }
+  function choiceField(q){
+    var box=el('div','pills '+q.type);box.setAttribute('role',q.type==='radio'?'radiogroup':'group');box.setAttribute('aria-label',q.label);
+    q.options.forEach(function(o){
+      var lb=el('label'),inp=document.createElement('input');
+      inp.type=q.type==='radio'?'radio':'checkbox';inp.name=q.id;inp.value=o;
+      var cur=state[q.id];
+      inp.checked=q.type==='radio'?cur===o:Array.isArray(cur)&&cur.indexOf(o)>-1;
+      inp.dataset.was=inp.checked?'1':'0';
+      inp.addEventListener('click',function(){
+        if(q.type==='radio'){
+          if(inp.dataset.was==='1'){inp.checked=false;delete state[q.id]}
+          else state[q.id]=o;
+          [].forEach.call(box.querySelectorAll('input'),function(x){x.dataset.was=x.checked?'1':'0'});
+          changed();
+          clearTimeout(advT);
+          if(inp.checked)advT=setTimeout(function(){go(1)},450);
+        }else{
+          state[q.id]=[].slice.call(box.querySelectorAll('input:checked')).map(function(x){return x.value});
+          changed();
+        }
+      });
+      lb.appendChild(inp);lb.appendChild(el('span','',o));box.appendChild(lb);
+    });
+    return box;
+  }
+
+  /* ---- rendering ---- */
+  var nextBtn;
+  function updateNext(){
+    if(!nextBtn)return;
+    var s=steps[idx];if(!s)return;
+    var d=isDone(s.q);
+    nextBtn.textContent=d?(idx===N-1?'Finish':'Next'):'Skip';
+    nextBtn.classList.toggle('skip',!d);
+  }
+  function setIdx(i,dir){
+    idx=Math.max(-1,Math.min(N,i));ls(STEPKEY,String(idx));render(dir);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function go(d){clearTimeout(advT);setIdx(idx+d,d<0?'back':'fwd')}
+  function stepEl(dir){var s=el('div','step'+(dir==='back'?' back':''));return s}
+
+  function render(dir){
+    card.textContent='';nextBtn=null;hint.textContent='';
+    if(idx<0)return renderIntro();
+    if(idx>=N)return renderFinal();
+    var s=steps[idx],q=s.q,st=stepEl(dir);
+    var chip=el('div','chip',s.s.title);chip.appendChild(el('i','',(s.qi+1)+' / '+s.n));st.appendChild(chip);
+    st.appendChild(el('h2','',q.label));
+    if(q.help)st.appendChild(el('p','help',q.help));
+    if(s.qi===0&&s.s.note)st.appendChild(el('p','secnote',s.s.note));
+    var body=el('div','body');
+    if(q.type==='numbers'){
+      var g=el('div','nums');
+      q.fields.forEach(function(f){var w=el('div'),lb=el('label','',f.label);lb.htmlFor='f-'+f.id;w.appendChild(lb);w.appendChild(textField(f,q));g.appendChild(w)});
+      body.appendChild(g);
+    }else if(q.type==='radio'||q.type==='check')body.appendChild(choiceField(q));
+    else body.appendChild(textField(q,q));
+    st.appendChild(body);
+    var nav=el('div','nav');
+    var back=el('button','btn','Back');back.type='button';back.setAttribute('aria-label','Previous question');
+    back.onclick=function(){go(-1)};
+    nextBtn=el('button','btn p','Skip');nextBtn.type='button';nextBtn.onclick=function(){go(1)};
+    if(idx>=0)nav.appendChild(back);nav.appendChild(nextBtn);st.appendChild(nav);
+    card.appendChild(st);
+    updateNext();
+    hint.textContent='Question '+(idx+1)+' of '+N+(q.type==='long'?' · Ctrl+Enter for next':'');
+    if(q.type!=='radio'&&q.type!=='check'){var first=card.querySelector('input,textarea');if(first&&window.matchMedia('(hover:hover)').matches)first.focus({preventScroll:true})}
+  }
+
+  function renderIntro(){
+    var st=stepEl();
+    var lg=document.createElementNS('http://www.w3.org/2000/svg','svg');lg.setAttribute('viewBox','-1 -1 390 400');lg.setAttribute('class','hero-logo');lg.setAttribute('aria-hidden','true');
+    lg.innerHTML=document.querySelector('.top-r .logo').innerHTML;st.appendChild(lg);
+    var h=el('h1');h.appendChild(document.createTextNode('Sponsorship kit: '));h.appendChild(el('em','','your answers.'));st.appendChild(h);
+    st.appendChild(el('p','help','Help us finish the sponsorship kit. One question at a time, skip anything you don’t know. Rough figures are fine.'));
+    st.appendChild(el('p','secnote','Your answers are saved on this phone and sent to the LCS team as you type, so a half-filled form still reaches us. You can come back later and carry on. Please send photos in a separate message.'));
+    var body=el('div','body');st.appendChild(body);
+    var nav=el('div','nav');
+    var started=KIT.answered(state)>0;
+    var b=el('button','btn p',started?'Continue':'Start');b.type='button';b.id='start';
+    b.onclick=function(){
+      if(started){var i=0;for(;i<N;i++)if(!isDone(steps[i].q))break;setIdx(i>=N?N:i,'fwd')}
+      else setIdx(0,'fwd');
+    };
+    nav.appendChild(b);st.appendChild(nav);
+    if(started){var c=el('button','link','Start over and clear my answers');c.type='button';c.onclick=clearAll;st.appendChild(c)}
+    card.appendChild(st);
+  }
+
+  function renderFinal(){
+    var st=stepEl();st.classList.add('final');
+    var d=el('div','done');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';st.appendChild(d);
+    var h=el('h2');h.appendChild(document.createTextNode('Thank you, '));h.appendChild(el('em','','that helps a lot.'));st.appendChild(h);
+    var n=KIT.answered(state);
+    st.appendChild(el('p','help','You answered '+n+' of '+KIT.total+'. Your answers are already with the LCS team. You can also share or keep a copy:'));
+    var acts=el('div','acts');
+    var wa=el('a','btn p','Send by WhatsApp');wa.id='wa';wa.target='_blank';wa.rel='noopener';wa.href='https://wa.me/?text='+encodeURIComponent(KIT.format(state));
+    var cp=el('button','btn','Copy answers');cp.type='button';cp.id='copy';
+    var dl=el('button','btn','Download .txt');dl.type='button';dl.id='dl';
+    cp.onclick=function(){
+      var t=KIT.format(state);
+      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){status.textContent='Answers copied.'}).catch(function(){
+        var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');status.textContent='Answers copied.'}catch(e){status.textContent='Could not copy. Use Download instead.'}
+        ta.remove();
+      });
+    };
+    dl.onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([KIT.format(state)],{type:'text/plain;charset=utf-8'}));a.download='lcs-sponsorship-kit-answers.txt';document.body.appendChild(a);a.click();a.remove()};
+    acts.appendChild(wa);acts.appendChild(cp);acts.appendChild(dl);st.appendChild(acts);
+    var skipped=steps.filter(function(s){return !isDone(s.q)});
+    if(skipped.length){
+      var m=el('button','btn miss','Answer the '+skipped.length+' skipped question'+(skipped.length>1?'s':''));m.type='button';
+      m.onclick=function(){setIdx(steps.indexOf(skipped[0]),'back')};st.appendChild(m);
+    }
+    var rev=el('div','rev');
+    var any=false;
+    steps.forEach(function(s,i){
+      if(!isDone(s.q))return;any=true;
+      var row=el('div','ri'),txt=el('div');
+      var lab=s.q.type==='numbers'?s.q.fields.map(function(f){return f.short+': '+KIT.val(state,f.id)}).filter(function(x){return !/: $/.test(x)}).join(' · '):KIT.val(state,s.q.id);
+      txt.appendChild(el('b','',s.q.type==='numbers'?s.q.label:s.q.short));txt.appendChild(document.createTextNode(lab));
+      var e=el('button','','Edit');e.type='button';e.setAttribute('aria-label','Edit '+s.q.short);e.onclick=function(){setIdx(i,'back')};
+      row.appendChild(txt);row.appendChild(e);rev.appendChild(row);
+    });
+    if(any){rev.insertBefore(el('h3','','Your answers'),rev.firstChild);st.appendChild(rev)}
+    var c=el('button','link','Clear my answers on this device');c.type='button';c.onclick=clearAll;st.appendChild(c);
+    var bk=el('button','link','← Back to the questions');bk.type='button';bk.onclick=function(){setIdx(N-1,'back')};st.appendChild(bk);
+    card.appendChild(st);
+  }
+
+  function clearAll(){
     if(!confirm('Clear all your answers on this device? What was already sent to the team stays with them.'))return;
-    try{localStorage.removeItem(KEY);localStorage.removeItem(IDKEY);localStorage.removeItem('lcs-kit-sent')}catch(e){}
+    try{[KEY,IDKEY,STEPKEY,'lcs-kit-sent'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
     location.reload();
-  });
-  progress();
+  }
+
+  progress();render();
   if(KIT.answered(state)){dirty=true;send()}
 })();
 </script>
