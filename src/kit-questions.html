@@ -259,40 +259,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
     var st=stepEl();st.classList.add('final');
     var d=el('div','done');d.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';st.appendChild(d);
     var h=el('h2');h.appendChild(document.createTextNode('Thank you, '));h.appendChild(el('em','','that helps a lot.'));st.appendChild(h);
-    var n=KIT.answered(state);
-    st.appendChild(el('p','help','You answered '+n+' of '+KIT.total+'. Your answers are already with the LCS team. You can also share or keep a copy:'));
+    st.appendChild(el('p','help','Now you just have to notify MAD that you completed answering everything, so he updates the work he has started.'));
     var acts=el('div','acts');
-    var wa=el('a','btn p','Send by WhatsApp');wa.id='wa';wa.target='_blank';wa.rel='noopener';wa.href='https://wa.me/?text='+encodeURIComponent(KIT.format(state));
-    var cp=el('button','btn','Copy answers');cp.type='button';cp.id='copy';
-    var dl=el('button','btn','Download .txt');dl.type='button';dl.id='dl';
-    cp.onclick=function(){
-      var t=KIT.format(state);
-      (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){status.textContent='Answers copied.'}).catch(function(){
-        var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
-        try{document.execCommand('copy');status.textContent='Answers copied.'}catch(e){status.textContent='Could not copy. Use Download instead.'}
-        ta.remove();
-      });
-    };
-    dl.onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([KIT.format(state)],{type:'text/plain;charset=utf-8'}));a.download='lcs-sponsorship-kit-answers.txt';document.body.appendChild(a);a.click();a.remove()};
-    acts.appendChild(wa);acts.appendChild(cp);acts.appendChild(dl);st.appendChild(acts);
-    var skipped=steps.filter(function(s){return !isDone(s.q)});
-    if(skipped.length){
-      var m=el('button','btn miss','Answer the '+skipped.length+' skipped question'+(skipped.length>1?'s':''));m.type='button';
-      m.onclick=function(){setIdx(steps.indexOf(skipped[0]),'back')};st.appendChild(m);
-    }
-    var rev=el('div','rev');
-    var any=false;
-    steps.forEach(function(s,i){
-      if(!isDone(s.q))return;any=true;
-      var row=el('div','ri'),txt=el('div');
-      var lab=s.q.type==='numbers'?s.q.fields.map(function(f){return f.short+': '+KIT.val(state,f.id)}).filter(function(x){return !/: $/.test(x)}).join(' · '):KIT.val(state,s.q.id);
-      txt.appendChild(el('b','',s.q.type==='numbers'?s.q.label:s.q.short));txt.appendChild(document.createTextNode(lab));
-      var e=el('button','','Edit');e.type='button';e.setAttribute('aria-label','Edit '+s.q.short);e.onclick=function(){setIdx(i,'back')};
-      row.appendChild(txt);row.appendChild(e);rev.appendChild(row);
-    });
-    if(any){rev.insertBefore(el('h3','','Your answers'),rev.firstChild);st.appendChild(rev)}
-    var c=el('button','link','Clear my answers on this device');c.type='button';c.onclick=clearAll;st.appendChild(c);
-    var bk=el('button','link','← Back to the questions');bk.type='button';bk.onclick=function(){setIdx(N-1,'back')};st.appendChild(bk);
+    var msg='Hi MAD, I have finished answering the LCS sponsorship kit questions. You can update the work now.';
+    var wa=el('a','btn p','Please notify');wa.id='notify';wa.target='_blank';wa.rel='noopener';wa.href='https://wa.me/?text='+encodeURIComponent(msg);
+    acts.appendChild(wa);st.appendChild(acts);
     card.appendChild(st);
   }
 

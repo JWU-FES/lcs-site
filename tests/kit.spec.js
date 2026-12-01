@@ -28,8 +28,8 @@ test('kit form: partial answers autosave, reach dashboard, WhatsApp link', async
   await expect(page.locator('h2')).toHaveText('If it ran before: any results to show?');
   await page.evaluate(() => { localStorage.setItem('lcs-kit-step-v1', '29'); });
   await page.reload();
-  await expect(page.locator('#wa')).toHaveAttribute('href', /^https:\/\/wa\.me\/\?text=LCS%20sponsorship%20kit/);
-  await expect(page.locator('.ri', { hasText: 'E2E test destination' })).toHaveCount(1);
+  await expect(page.locator('#notify')).toHaveAttribute('href', /^https:\/\/wa\.me\/\?text=.*MAD/);
+  await expect(page.locator('.btn')).toHaveCount(1);
   const id = await page.evaluate(() => localStorage.getItem('lcs-kit-id-v1'));
 
   const pw = process.env.DASH_PW;
