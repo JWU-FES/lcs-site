@@ -28,7 +28,7 @@ test('kit form: partial answers autosave, reach dashboard, WhatsApp link', async
   await expect(page.locator('h2')).toHaveText('If it ran before: any results to show?');
   await page.evaluate(() => { localStorage.setItem('lcs-kit-step-v1', '29'); });
   await page.reload();
-  await expect(page.locator('#notify')).toHaveAttribute('href', /^https:\/\/wa\.me\/\?text=.*MAD/);
+  await expect(page.locator('#notify')).toHaveAttribute('href', /^https:\/\/wa\.me\/212663338530\?text=.*MAD/);
   await expect(page.locator('.btn')).toHaveCount(1);
   const id = await page.evaluate(() => localStorage.getItem('lcs-kit-id-v1'));
 
