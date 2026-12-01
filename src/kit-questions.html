@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sponsorship kit questions | Les Créateurs Sociaux</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#061211">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2ED3CC;--deep:#061211;--card:#0b1f1e;--line:rgba(233,244,242,.14);--milk:#e9f4f2;--mute:#9db8b5;--serif:"Fraunces","Iowan Old Style",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--milk);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;line-height:1.45}
+a{color:var(--accent)}
+.bar{position:sticky;top:0;z-index:10;background:rgba(6,18,17,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px 16px}
+.bar-in{max-width:680px;margin:0 auto}
+.bar-t{display:flex;justify-content:space-between;font-size:14px;font-weight:600;margin-bottom:8px}
+.bar-t span:last-child{color:var(--mute);font-weight:500}
+.track{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+main{max-width:680px;margin:0 auto;padding:28px 16px 80px}
+.hero{padding:12px 0 24px}
+.hero svg{width:44px;height:auto;color:var(--accent)}
+h1{font-size:clamp(34px,8vw,48px);line-height:1.05;letter-spacing:-.04em;margin:14px 0 10px}
+h1 em{font-family:var(--serif);font-weight:500;color:var(--accent)}
+.lede{color:var(--mute);font-size:17px;margin:0}
+.note{margin-top:16px;padding:12px 14px;border:1px dashed rgba(46,211,204,.5);border-radius:14px;font-size:14.5px;color:var(--milk)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 18px;margin-top:18px}
+.card h2{margin:0;font-size:24px;letter-spacing:-.03em}
+.card .eyebrow{color:var(--accent);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.card .sub{margin:6px 0 0;color:var(--mute);font-size:15px}
+.q{margin-top:22px}
+.q label.l,.q .l{display:block;font-weight:600;font-size:16.5px}
+.q .h{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+input[type=text],input[type=tel],input[type=email],input[type=number],textarea{width:100%;margin-top:10px;background:#061211;color:var(--milk);border:1px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:16px;min-height:52px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.row .l{font-size:14px;font-weight:500;color:var(--mute);margin-top:10px}
+.row input{margin-top:6px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.pills label{position:relative}
+.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pills span{display:flex;align-items:center;min-height:48px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;font-size:15.5px;font-weight:500;background:#061211;transition:background .2s,color .2s,border-color .2s}
+.pills input:checked+span{background:var(--accent);color:#04201f;border-color:var(--accent);font-weight:600}
+.pills input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.actions{margin-top:26px;display:grid;gap:12px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-size:16.5px;font-weight:600;cursor:pointer;text-decoration:none;padding:0 22px}
+.btn.p{background:var(--accent);color:#04201f}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.status{margin-top:14px;text-align:center;color:var(--mute);font-size:14px;min-height:20px}
+.clear{margin-top:8px;background:none;border:0;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:12px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="bar-t"><span id="count">0 / 31 answered</span><span>All questions are optional</span></div>
+  <div class="track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="31" aria-valuenow="0" id="pb"><div class="fill" id="fill"></div></div>
+</div></div>
+<main>
+  <header class="hero">
+    <svg viewBox="-1 -1 390 400" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z"/></svg>
+    <h1>Sponsorship kit: <em>your answers.</em></h1>
+    <p class="lede">Help us finish the sponsorship kit. Answer what you can, skip the rest. Rough figures are fine.</p>
+    <p class="note">Your answers are saved on this phone and sent to the LCS team as you type, so a half-filled form still reaches us. You can come back later and carry on. Please send photos in a separate message.</p>
+  </header>
+  <form id="f" autocomplete="off" novalidate></form>
+  <div class="actions">
+    <a class="btn p" id="wa" href="#" target="_blank" rel="noopener">Send by WhatsApp</a>
+    <button class="btn" type="button" id="copy">Copy answers</button>
+    <button class="btn" type="button" id="dl">Download .txt</button>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div style="text-align:center"><button class="clear" type="button" id="clear">Clear my answers on this device</button></div>
+</main>
+<script src="kit-data.js"></script>
+<script>
+(function(){
+  var KEY='lcs-kit-answers-v1', IDKEY='lcs-kit-id-v1';
+  var state={};
+  var id=null;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  try{state=JSON.parse(ls(KEY)||'{}')||{}}catch(e){state={}}
+  id=ls(IDKEY);
+  if(!id||!/^[a-z0-9-]{8,64}$/.test(id)){
+    id=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2,10)).toLowerCase();
+    ls(IDKEY,id);
+  }
+  var f=document.getElementById('f');
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function field(q){
+    var uid='f-'+q.id,w=document.createDocumentFragment();
+    if(q.type==='radio'||q.type==='check'){
+      var box=el('div','pills');box.setAttribute('role',q.type==='radio'?'radiogroup':'group');box.setAttribute('aria-labelledby','l-'+q.id);
+      q.options.forEach(function(o,i){
+        var lb=el('label'),inp=document.createElement('input');
+        inp.type=q.type==='radio'?'radio':'checkbox';inp.name=q.id;inp.value=o;
+        var cur=state[q.id];
+        inp.checked=q.type==='radio'?cur===o:Array.isArray(cur)&&cur.indexOf(o)>-1;
+        inp.addEventListener('change',function(){
+          if(q.type==='radio')state[q.id]=o;
+          else{state[q.id]=[].slice.call(box.querySelectorAll('input:checked')).map(function(x){return x.value})}
+          changed();
+        });
+        // radios can be unselected by tapping again
+        if(q.type==='radio')inp.addEventListener('click',function(){if(inp.dataset.was==='1'){inp.checked=false;delete state[q.id];changed()}[].forEach.call(box.querySelectorAll('input'),function(x){x.dataset.was=x.checked?'1':'0'})});
+        if(inp.checked)inp.dataset.was='1';
+        lb.appendChild(inp);lb.appendChild(el('span','',o));box.appendChild(lb);
+      });
+      return box;
+    }
+    var inp=q.type==='long'?document.createElement('textarea'):document.createElement('input');
+    inp.id=uid;
+    if(q.type==='number'){inp.type='text';inp.inputMode='numeric';inp.pattern='[0-9]*'}
+    else if(q.type!=='long'){inp.type=q.inputmode==='email'?'email':q.inputmode==='tel'?'tel':'text';if(q.inputmode)inp.inputMode=q.inputmode;}
+    if(q.autocomplete)inp.autocomplete=q.autocomplete;
+    if(q.placeholder)inp.placeholder=q.placeholder;
+    inp.value=state[q.id]||'';
+    inp.addEventListener('input',function(){
+      if(q.type==='number')inp.value=inp.value.replace(/[^\d.,\s]/g,'');
+      state[q.id]=inp.value;changed();
+    });
+    return inp;
+  }
+  KIT.sections.forEach(function(s,i){
+    var card=el('section','card');
+    card.appendChild(el('div','eyebrow','Section '+(i+1)+' of '+KIT.sections.length));
+    card.appendChild(el('h2','',s.title));
+    if(s.note)card.appendChild(el('p','sub',s.note));
+    s.qs.forEach(function(q){
+      var d=el('div','q');
+      if(q.type==='numbers'){
+        var hd=el('span','l',q.label);hd.id='l-'+q.id;d.appendChild(hd);
+        if(q.help)d.appendChild(el('span','h',q.help));
+        var row=el('div','row');
+        q.fields.forEach(function(sf){
+          var c=el('div'),lb=el('label','l',sf.label);lb.htmlFor='f-'+sf.id;c.appendChild(lb);c.appendChild(field(sf));row.appendChild(c);
+        });
+        d.appendChild(row);
+      }else if(q.type==='radio'||q.type==='check'){
+        var hd2=el('span','l',q.label);hd2.id='l-'+q.id;d.appendChild(hd2);
+        if(q.help)d.appendChild(el('span','h',q.help));
+        d.appendChild(field(q));
+      }else{
+        var lb2=el('label','l',q.label);lb2.htmlFor='f-'+q.id;d.appendChild(lb2);
+        if(q.help)d.appendChild(el('span','h',q.help));
+        d.appendChild(field(q));
+      }
+      card.appendChild(d);
+    });
+    f.appendChild(card);
+  });
+
+  var status=document.getElementById('status'),sendT=null,dirty=false;
+  function progress(){
+    var n=KIT.answered(state);
+    document.getElementById('count').textContent=n+' / '+KIT.total+' answered';
+    document.getElementById('fill').style.width=(n/KIT.total*100)+'%';
+    document.getElementById('pb').setAttribute('aria-valuenow',n);
+    var txt=KIT.format(state);
+    document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+  }
+  function payload(){return JSON.stringify({id:id,answers:state})}
+  function send(){
+    dirty=false;
+    if(!KIT.answered(state)&&!ls('lcs-kit-sent')){return}
+    fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:payload(),keepalive:true})
+      .then(function(r){if(!r.ok)throw 0;ls('lcs-kit-sent','1');status.textContent='Saved and sent to the LCS team.'})
+      .catch(function(){dirty=true;status.textContent='Saved on this phone. We’ll send it when you’re back online.'});
+  }
+  function changed(){
+    ls(KEY,JSON.stringify(state));progress();dirty=true;status.textContent='Saving…';
+    clearTimeout(sendT);sendT=setTimeout(send,1500);
+  }
+  window.addEventListener('online',function(){if(dirty)send()});
+  document.addEventListener('visibilitychange',function(){
+    if(document.visibilityState==='hidden'&&dirty&&navigator.sendBeacon){
+      navigator.sendBeacon('/api/submit',new Blob([payload()],{type:'application/json'}));dirty=false;
+    }
+  });
+  function text(){return KIT.format(state)}
+  document.getElementById('copy').addEventListener('click',function(){
+    var t=text();
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){status.textContent='Answers copied.'}).catch(function(){
+      var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');status.textContent='Answers copied.'}catch(e){status.textContent='Could not copy. Use Download instead.'}
+      ta.remove();
+    });
+  });
+  document.getElementById('dl').addEventListener('click',function(){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text()],{type:'text/plain;charset=utf-8'}));
+    a.download='lcs-sponsorship-kit-answers.txt';document.body.appendChild(a);a.click();a.remove();
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    if(!confirm('Clear all your answers on this device? What was already sent to the team stays with them.'))return;
+    try{localStorage.removeItem(KEY);localStorage.removeItem(IDKEY);localStorage.removeItem('lcs-kit-sent')}catch(e){}
+    location.reload();
+  });
+  progress();
+  if(KIT.answered(state)){dirty=true;send()}
+})();
+</script>
+</body>
+</html>

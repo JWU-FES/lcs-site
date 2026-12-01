@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit answers dashboard | Les Créateurs Sociaux</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#061211">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2ED3CC;--deep:#061211;--card:#0b1f1e;--line:rgba(233,244,242,.14);--milk:#e9f4f2;--mute:#9db8b5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--deep);color:var(--milk);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em;line-height:1.45}
+main{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:clamp(28px,6vw,40px);letter-spacing:-.04em;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+input[type=password]{width:100%;min-height:52px;background:#061211;color:var(--milk);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);font:inherit;font-weight:600;font-size:15px;cursor:pointer;padding:0 18px}
+.btn.p{background:var(--accent);color:#04201f}
+.btn.d{border-color:rgba(255,120,120,.6);color:#ff9d9d}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.login{max-width:420px;margin:12vh auto 0;display:grid;gap:12px}
+.err{color:#ff9d9d;min-height:20px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:30px;letter-spacing:-.04em}
+.stat span{color:var(--mute);font-size:13.5px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools .grow{flex:1;color:var(--mute);font-size:13.5px}
+.resp{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
+.resp summary{list-style:none;cursor:pointer;padding:16px;display:grid;gap:8px}
+.resp summary::-webkit-details-marker{display:none}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.top b{font-size:17px;overflow-wrap:anywhere}
+.top small{color:var(--mute);white-space:nowrap}
+.mini{height:6px;background:var(--line);border-radius:9px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--accent)}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13.5px}
+.badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;border:1px solid var(--line)}
+.badge.done{background:var(--accent);color:#04201f;border-color:var(--accent)}
+.body{padding:0 16px 16px;border-top:1px solid var(--line)}
+dl{margin:12px 0 0}
+dt{color:var(--mute);font-size:13px;margin-top:10px}
+dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.empty{color:var(--mute);text-align:center;padding:40px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <form class="login" id="login">
+    <h1>Kit answers</h1>
+    <p class="sub">Enter the dashboard password.</p>
+    <label class="sr" for="pw" style="position:absolute;left:-9999px">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Password" required>
+    <button class="btn p" type="submit">Open dashboard</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <section id="dash" hidden>
+    <h1>Kit answers</h1>
+    <p class="sub">Every response arrives here as people type, complete or not.</p>
+    <div class="stats" id="stats"></div>
+    <div class="tools">
+      <button class="btn p" id="csv" type="button">Export CSV</button>
+      <button class="btn" id="refresh" type="button">Refresh</button>
+      <button class="btn" id="out" type="button">Lock</button>
+      <span class="grow" id="upd"></span>
+    </div>
+    <div id="list"></div>
+  </section>
+</main>
+<script src="kit-data.js"></script>
+<script>
+(function(){
+  var K=window.KIT,pw=null,timer=null;
+  function $(i){return document.getElementById(i)}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  try{pw=sessionStorage.getItem('lcs-dash-pw')}catch(e){}
+  function api(path,opt){opt=opt||{};opt.headers={Authorization:'Bearer '+pw};return fetch(path,opt)}
+  function ago(iso){
+    var s=Math.max(0,(Date.now()-new Date(iso))/1000);
+    if(s<60)return 'just now';if(s<3600)return Math.floor(s/60)+' min ago';
+    if(s<86400)return Math.floor(s/3600)+' h ago';return Math.floor(s/86400)+' d ago';
+  }
+  function who(r){var a=r.answers||{};return K.val(a,'q15')||K.val(a,'q1')||'Anonymous'}
+  var rows=[];
+  function render(){
+    var n=rows.length,sum=0,full=0;
+    rows.forEach(function(r){var c=K.answered(r.answers||{});sum+=c;if(c>=K.total)full++});
+    var st=$('stats');st.textContent='';
+    [[n,'responses'],[full,'fully answered'],[n?Math.round(sum/n/K.total*100)+'%':'0%','average completion'],[n?ago(rows[0].updated):'-','last activity']].forEach(function(x){
+      var d=el('div','stat');d.appendChild(el('b','',String(x[0])));d.appendChild(el('span','',x[1]));st.appendChild(d)});
+    var list=$('list');list.textContent='';
+    if(!n){list.appendChild(el('p','empty','No answers yet. Share the questionnaire link and they will appear here.'));return}
+    rows.forEach(function(r){
+      var a=r.answers||{},c=K.answered(a);
+      var det=el('details','resp'),sm=el('summary');
+      var top=el('div','top');top.appendChild(el('b','',who(r)));top.appendChild(el('small','',ago(r.updated)));sm.appendChild(top);
+      var mini=el('div','mini'),i=el('i');i.style.width=(c/K.total*100)+'%';mini.appendChild(i);sm.appendChild(mini);
+      var meta=el('div','meta');meta.appendChild(el('span','',c+' / '+K.total+' answered'));
+      meta.appendChild(el('span',c>=K.total?'badge done':'badge',c>=K.total?'Complete':'In progress'));sm.appendChild(meta);
+      det.appendChild(sm);
+      var body=el('div','body'),dl=el('dl');
+      var any=false;
+      K.fields.forEach(function(f){var v=K.val(a,f.id);if(!v)return;any=true;dl.appendChild(el('dt','',f.short));dl.appendChild(el('dd','',v))});
+      if(!any)dl.appendChild(el('dd','','Opened the form, no answers yet.'));
+      body.appendChild(dl);
+      var acts=el('div','acts');
+      var cp=el('button','btn','Copy');cp.type='button';cp.onclick=function(){navigator.clipboard.writeText(K.format(a)).then(function(){cp.textContent='Copied'})};
+      var dlb=el('button','btn','Download .txt');dlb.type='button';dlb.onclick=function(){save(K.format(a),'lcs-kit-'+r.id.slice(0,8)+'.txt','text/plain')};
+      var rm=el('button','btn d','Delete');rm.type='button';rm.onclick=function(){
+        if(!confirm('Delete this response permanently?'))return;
+        api('/api/responses?id='+encodeURIComponent(r.id),{method:'DELETE'}).then(load)};
+      acts.appendChild(cp);acts.appendChild(dlb);acts.appendChild(rm);body.appendChild(acts);
+      det.appendChild(body);list.appendChild(det);
+    });
+  }
+  function save(text,name,type){
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));
+    a.download=name;document.body.appendChild(a);a.click();a.remove();
+  }
+  function csv(){
+    var q=function(s){s=String(s==null?'':s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'};
+    var head=['id','started','last updated','answered'].concat(K.fields.map(function(f){return f.short}));
+    var out=[head.map(q).join(',')];
+    rows.forEach(function(r){var a=r.answers||{};out.push([r.id,r.created,r.updated,K.answered(a)].concat(K.fields.map(function(f){return K.val(a,f.id)})).map(q).join(','))});
+    save('﻿'+out.join('\r\n'),'lcs-kit-answers.csv','text/csv');
+  }
+  function show(on){$('login').hidden=on;$('dash').hidden=!on}
+  function load(){
+    return api('/api/responses').then(function(r){
+      if(r.status===401){throw new Error('auth')}
+      if(!r.ok)throw new Error('server');
+      return r.json();
+    }).then(function(j){
+      rows=j.responses||[];show(true);render();$('upd').textContent='Updated '+new Date().toLocaleTimeString();
+      clearInterval(timer);timer=setInterval(load,30000);
+    }).catch(function(e){
+      clearInterval(timer);
+      if(e.message==='auth'){show(false);try{sessionStorage.removeItem('lcs-dash-pw')}catch(x){}pw=null;$('err').textContent='Wrong password.'}
+      else $('err').textContent=$('dash').hidden?'Could not reach the server. Try again.':'';
+      if(e.message!=='auth'&&!$('dash').hidden)$('upd').textContent='Could not refresh. Retrying…';
+    });
+  }
+  $('login').addEventListener('submit',function(e){
+    e.preventDefault();pw=$('pw').value;$('err').textContent='';
+    try{sessionStorage.setItem('lcs-dash-pw',pw)}catch(x){}
+    load();
+  });
+  $('refresh').onclick=load;$('csv').onclick=csv;
+  $('out').onclick=function(){try{sessionStorage.removeItem('lcs-dash-pw')}catch(x){}pw=null;clearInterval(timer);$('pw').value='';show(false)};
+  if(pw)load();
+})();
+</script>
+</body>
+</html>

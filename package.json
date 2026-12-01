@@ -21,5 +21,8 @@
     "lighthouse": "^13.6.0",
     "playwright": "^1.65.1",
     "serve": "^14.2.8"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
   }
 }
