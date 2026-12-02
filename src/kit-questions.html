@@ -95,6 +95,11 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
 .pills kbd{display:none;margin-left:auto;font:600 12px/1 Inter,system-ui,sans-serif;color:var(--mute);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:4px 7px;background:#fff}
 @media(hover:hover){.pills kbd{display:inline-block}}
 .pills input:checked+span kbd{border-color:rgba(10,124,122,.35);color:var(--accent-d)}
+.choice .extra{margin-top:12px}
+.choice .extra:empty{display:none}
+.choice .extra input{width:100%;background:#f7fbfa;color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:16px;font:inherit;font-size:18px;min-height:58px}
+.choice .extra input:focus{outline:none;border-color:var(--accent);background:#fff;box-shadow:0 0 0 5px rgba(46,211,204,.2)}
+.choice .secnote{margin-top:14px}
 .vibe{margin-top:10px;font-size:14px;font-weight:600;color:var(--accent-d);min-height:20px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -103,7 +108,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
 <div class="top"><div class="top-in">
   <div class="top-r">
     <svg class="logo" viewBox="-1 -1 390 400" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z"/></svg>
-    <b id="count">0 / 31 answered</b>
+    <b id="count">0 / 29 answered</b>
     <span>All optional</span>
   </div>
   <div class="track" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="31" aria-valuenow="0" id="pb"><div class="fill" id="fill"></div></div>
@@ -117,10 +122,18 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
 <script src="kit-data.js"></script>
 <script>
 (function(){
-  var KEY='lcs-kit-answers-v1',IDKEY='lcs-kit-id-v1',STEPKEY='lcs-kit-step-v1';
+  /* v2 question set: new keys so old drafts don't conflict. The response id is kept, so the
+     answers already sent under the old question ids stay attached to the same response. */
+  var KEY='lcs-kit-answers-v2',IDKEY='lcs-kit-id-v1',STEPKEY='lcs-kit-step-v2',OLDKEY='lcs-kit-answers-v1';
   var state={},id=null;
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
   try{state=JSON.parse(ls(KEY)||'{}')||{}}catch(e){state={}}
+  if(ls(KEY)===null){ /* first visit on v2: carry over any old answer whose id still exists */
+    try{var old=JSON.parse(ls(OLDKEY)||'{}')||{};
+      Object.keys(old).forEach(function(k){if(KIT.byId[k.replace(/__(fix|other)$/,'')])state[k]=old[k]});
+      if(Object.keys(state).length)ls(KEY,JSON.stringify(state));
+    }catch(e){}
+  }
   id=ls(IDKEY);
   if(!id||!/^[a-z0-9-]{8,64}$/.test(id)){
     id=(window.crypto&&crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(36).slice(2,10)).toLowerCase();
@@ -130,13 +143,14 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
   var steps=[];
   KIT.sections.forEach(function(s,si){s.qs.forEach(function(q,qi){steps.push({q:q,s:s,si:si,qi:qi,n:s.qs.length})})});
   var N=steps.length; /* 29 */
+  document.getElementById('pb').setAttribute('aria-valuemax',KIT.total);
   var idx=parseInt(ls(STEPKEY)||'-1',10);
   if(isNaN(idx)||idx<-1||idx>N)idx=-1;
   var card=document.getElementById('card'),status=document.getElementById('status'),hint=document.getElementById('hint');
   var dirty=false,sendT=null,advT=null;
 
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-  function isDone(q){return q.type==='numbers'?q.fields.some(function(f){return KIT.val(state,f.id)!==''}):KIT.val(state,q.id)!==''}
+  function isDone(q){return KIT.val(state,q.id)!==''}
 
   /* ---- progress + sync ---- */
   function progress(){
@@ -201,31 +215,52 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
     });
     return inp;
   }
+  /* the text box that appears on "No, it is…" (confirm) or on a radio's "Other" option */
+  function extraKey(q){return q.id+(q.type==='confirm'?'__fix':'__other')}
+  function needsExtra(q,v){return q.type==='confirm'?v===KIT.NO:!!q.otherOption&&v===q.otherOption}
   function choiceField(q){
-    var box=el('div','pills '+q.type);box.setAttribute('role',q.type==='radio'?'radiogroup':'group');box.setAttribute('aria-label',q.label);
+    var wrap=el('div','choice'),box=el('div','pills '+(q.type==='check'?'check':'radio'));
+    box.setAttribute('role',q.type==='check'?'group':'radiogroup');box.setAttribute('aria-label',q.label);
+    var extra=el('div','extra');
+    function drawExtra(){
+      extra.textContent='';
+      if(q.type==='check'||!needsExtra(q,state[q.id]))return;
+      var t=document.createElement('input');t.type='text';t.id='f-'+extraKey(q);
+      t.placeholder=q.type==='confirm'?'Write the correct value':'Write it here';
+      t.setAttribute('aria-label',q.type==='confirm'?'The correct value':'Other, please specify');
+      t.value=state[extraKey(q)]||'';
+      t.addEventListener('input',function(){state[extraKey(q)]=t.value;changed()});
+      t.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go(1)}});
+      extra.appendChild(t);
+      if(window.matchMedia('(hover:hover)').matches)t.focus({preventScroll:true});
+    }
     q.options.forEach(function(o){
       var lb=el('label'),inp=document.createElement('input');
-      inp.type=q.type==='radio'?'radio':'checkbox';inp.name=q.id;inp.value=o;
+      inp.type=q.type==='check'?'checkbox':'radio';inp.name=q.id;inp.value=o;
       var cur=state[q.id];
-      inp.checked=q.type==='radio'?cur===o:Array.isArray(cur)&&cur.indexOf(o)>-1;
+      inp.checked=q.type==='check'?Array.isArray(cur)&&cur.indexOf(o)>-1:cur===o;
       inp.dataset.was=inp.checked?'1':'0';
       inp.addEventListener('click',function(){
         if(inp.checked){FX.buzz();FX.burstAt(lb)}
-        if(q.type==='radio'){
-          if(inp.dataset.was==='1'){inp.checked=false;delete state[q.id]}
-          else state[q.id]=o;
-          [].forEach.call(box.querySelectorAll('input'),function(x){x.dataset.was=x.checked?'1':'0'});
-          changed();
-          clearTimeout(advT);
-          if(inp.checked)advT=setTimeout(function(){go(1)},450);
-        }else{
+        if(q.type==='check'){
           state[q.id]=[].slice.call(box.querySelectorAll('input:checked')).map(function(x){return x.value});
-          changed();
+          changed();return;
         }
+        if(inp.dataset.was==='1'){inp.checked=false;delete state[q.id]}
+        else state[q.id]=o;
+        if(!needsExtra(q,state[q.id]))delete state[extraKey(q)];
+        [].forEach.call(box.querySelectorAll('input'),function(x){x.dataset.was=x.checked?'1':'0'});
+        drawExtra();changed();
+        clearTimeout(advT);
+        /* a choice that opens a text box must not skip ahead */
+        if(inp.checked&&!needsExtra(q,o))advT=setTimeout(function(){go(1)},450);
       });
       var sp=el('span','',o);if(box.children.length<9)sp.appendChild(el('kbd','',String(box.children.length+1)));lb.appendChild(inp);lb.appendChild(sp);box.appendChild(lb);
     });
-    return box;
+    wrap.appendChild(box);wrap.appendChild(extra);
+    if(q.note)wrap.appendChild(el('p','secnote',q.note));
+    drawExtra();
+    return wrap;
   }
 
   /* ---- rendering ---- */
@@ -254,11 +289,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
     if(q.help)st.appendChild(el('p','help',q.help));
     if(s.qi===0&&s.s.note)st.appendChild(el('p','secnote',s.s.note));
     var body=el('div','body');
-    if(q.type==='numbers'){
-      var g=el('div','nums');
-      q.fields.forEach(function(f){var w=el('div'),lb=el('label','',f.label);lb.htmlFor='f-'+f.id;w.appendChild(lb);w.appendChild(textField(f,q));g.appendChild(w)});
-      body.appendChild(g);
-    }else if(q.type==='radio'||q.type==='check')body.appendChild(choiceField(q));
+    var isChoice=q.type==='radio'||q.type==='check'||q.type==='confirm';
+    if(isChoice)body.appendChild(choiceField(q));
     else body.appendChild(textField(q,q));
     if(q.type==='long')body.appendChild(el('p','vibe'));
     st.appendChild(body);
@@ -270,8 +302,8 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
     card.appendChild(st);
     updateNext();wasValid=isDone(q);feedback(true);
     var hov=window.matchMedia('(hover:hover)').matches;
-    hint.textContent='Question '+(idx+1)+' of '+N+' · '+eta()+(hov&&q.type==='long'?' · Ctrl+Enter for next':hov&&(q.type==='radio'||q.type==='check')?' · keys 1–'+q.options.length:'');
-    if(q.type!=='radio'&&q.type!=='check'){var first=card.querySelector('input,textarea');if(first&&window.matchMedia('(hover:hover)').matches)first.focus({preventScroll:true})}
+    hint.textContent='Question '+(idx+1)+' of '+N+' · '+eta()+(hov&&q.type==='long'?' · Ctrl+Enter for next':hov&&isChoice?' · keys 1–'+q.options.length:'');
+    if(!isChoice){var first=card.querySelector('input,textarea');if(first&&window.matchMedia('(hover:hover)').matches)first.focus({preventScroll:true})}
   }
 
   function renderIntro(){
@@ -308,7 +340,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:#f
 
   function clearAll(){
     if(!confirm('Clear all your answers on this device? What was already sent to the team stays with them.'))return;
-    try{[KEY,IDKEY,STEPKEY,'lcs-kit-sent'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+    try{[KEY,OLDKEY,IDKEY,STEPKEY,'lcs-kit-step-v1','lcs-kit-sent'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}
     location.reload();
   }
 

@@ -51,6 +51,17 @@ dt{color:var(--mute);font-size:13px;margin-top:10px}
 dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .empty{color:var(--mute);text-align:center;padding:40px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:14px}
+.panel>summary{cursor:pointer;padding:14px 16px;font-weight:600;list-style:none}
+.panel>summary::-webkit-details-marker{display:none}
+.panel>summary small{color:var(--mute);font-weight:500;margin-left:6px}
+.panel ul{margin:0;padding:0 16px 14px;list-style:none}
+.panel li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.panel li span:last-child{color:var(--mute);white-space:nowrap}
+.panel p{margin:0;padding:0 16px 14px;color:var(--mute);font-size:14.5px}
+.prev{margin-top:16px;border:1px dashed var(--line);border-radius:14px}
+.prev>summary{cursor:pointer;padding:10px 14px;color:var(--mute);font-size:13.5px;font-weight:600}
+.prev dl{padding:0 14px 12px;margin:0}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -72,6 +83,7 @@ dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
       <button class="tab" role="tab" id="t-kit" aria-selected="false" type="button">Kit answers</button>
     </div>
     <div class="stats" id="stats"></div>
+    <div id="missing"></div>
     <div class="tools">
       <button class="btn p" id="csv" type="button">Export CSV</button>
       <button class="btn" id="refresh" type="button">Refresh</button>
@@ -131,7 +143,24 @@ dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
     $('t-kit').textContent='Kit answers ('+data.kit.length+')';
     $('lede').textContent=mode==='apps'?'Recruitment applications sent from the website form.':'Sponsorship kit answers. They arrive as people type, complete or not.';
     var q=$('q').value.trim().toLowerCase();
+    if(mode!=='kit')$('missing').textContent='';
     return mode==='apps'?renderApps(q):renderKit(q);
+  }
+  function renderMissing(rows){
+    var box=$('missing');box.textContent='';
+    var cur=rows.filter(function(r){return K.answered(r.answers||{})>0});
+    var det=el('details','panel'),sm=el('summary','','Missing across all responses');
+    det.appendChild(sm);
+    if(!cur.length){sm.appendChild(el('small','','nothing to compare yet'));det.appendChild(el('p','','Nobody has answered the current questions yet.'));box.appendChild(det);return}
+    var miss=K.missing(cur);
+    sm.appendChild(el('small','',miss.length?miss.length+' of '+K.total+' questions':'all questions answered'));
+    if(!miss.length)det.appendChild(el('p','','Every question has at least one answer in every response.'));
+    else{
+      var ul=el('ul');
+      miss.forEach(function(m){var li=el('li');li.appendChild(el('span','',m.short));li.appendChild(el('span','',m.missing+' of '+m.total+' missing'));ul.appendChild(li)});
+      det.appendChild(ul);
+    }
+    box.appendChild(det);
   }
 
   function renderApps(q){
@@ -166,21 +195,30 @@ dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
     rows.forEach(function(r){var c=K.answered(r.answers||{});sum+=c;if(c>=K.total)full++});
     stat(st,n,'responses');stat(st,full,'fully answered');
     stat(st,n?Math.round(sum/n/K.total*100)+'%':'0%','average completion');stat(st,n?ago(rows[0].updated):'-','last activity');
+    renderMissing(rows);
     var list=$('list');list.textContent='';
     var shown=rows.filter(function(r){return matches(r,q)});
     if(!shown.length){list.appendChild(el('p','empty',n?'No response matches your search.':'No answers yet. Share the questionnaire link and they will appear here.'));return}
     shown.forEach(function(r){
       var a=r.answers||{},c=K.answered(a);
       var det=el('details','resp'),sm=el('summary');
-      var t=el('div','top');t.appendChild(el('b','',K.val(a,'q15')||K.val(a,'q1')||'Anonymous'));t.appendChild(el('small','',ago(r.updated)));sm.appendChild(t);
+      var oldAns=K.legacy(a),oldBy={};oldAns.forEach(function(x){oldBy[x.id]=x.value});
+      var title=K.val(a,'k_name')||K.val(a,'c_school')||K.val(a,'c_date')||oldBy.q15||oldBy.q1||'Anonymous';
+      var t=el('div','top');t.appendChild(el('b','',title));t.appendChild(el('small','',ago(r.updated)));sm.appendChild(t);
       var mini=el('div','mini'),i=el('i');i.style.width=(c/K.total*100)+'%';mini.appendChild(i);sm.appendChild(mini);
       var meta=el('div','meta');meta.appendChild(el('span','',c+' / '+K.total+' answered'));
       meta.appendChild(el('span',c>=K.total?'badge done':'badge',c>=K.total?'Complete':'In progress'));sm.appendChild(meta);
       det.appendChild(sm);
       var body=el('div','body'),dl=el('dl'),any=false;
       K.fields.forEach(function(f){var v=K.val(a,f.id);if(!v)return;any=true;dl.appendChild(el('dt','',f.short));dl.appendChild(el('dd','',v))});
-      if(!any)dl.appendChild(el('dd','','Opened the form, no answers yet.'));
+      if(!any&&!oldAns.length)dl.appendChild(el('dd','','Opened the form, no answers yet.'));
+      else if(!any)dl.appendChild(el('dd','','No answers to the current questions yet.'));
       body.appendChild(dl);
+      if(oldAns.length){ /* answers from the previous question set, kept readable */
+        var pv=el('details','prev'),ps=el('summary','','Previous version ('+oldAns.length+')'),pd=el('dl');
+        oldAns.forEach(function(x){pd.appendChild(el('dt','',x.label));pd.appendChild(el('dd','',x.value))});
+        pv.appendChild(ps);pv.appendChild(pd);body.appendChild(pv);
+      }
       var acts=el('div','acts');
       acts.appendChild(copyBtn(K.format(a)));
       var dlb=el('button','btn','Download .txt');dlb.type='button';dlb.onclick=function(){save(K.format(a),'lcs-kit-'+r.id.slice(0,8)+'.txt','text/plain')};
@@ -197,9 +235,9 @@ dd{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
       rows.forEach(function(r){var a=r.answers||{};out.push([r.id,r.created].concat(A.fields.map(function(f){return a[f.id]||''})).map(csvCell).join(','))});
       save('﻿'+out.join('\r\n'),'lcs-applications.csv','text/csv');
     }else{
-      rows=data.kit;head=['id','started','last updated','answered'].concat(K.fields.map(function(f){return f.short}));
+      rows=data.kit;head=['id','started','last updated','answered'].concat(K.fields.map(function(f){return f.short})).concat(['previous version']);
       out=[head.map(csvCell).join(',')];
-      rows.forEach(function(r){var a=r.answers||{};out.push([r.id,r.created,r.updated,K.answered(a)].concat(K.fields.map(function(f){return K.val(a,f.id)})).map(csvCell).join(','))});
+      rows.forEach(function(r){var a=r.answers||{};out.push([r.id,r.created,r.updated,K.answered(a)].concat(K.fields.map(function(f){return K.val(a,f.id)})).concat([K.legacy(a).map(function(x){return x.label+': '+x.value}).join(' | ')]).map(csvCell).join(','))});
       save('﻿'+out.join('\r\n'),'lcs-kit-answers.csv','text/csv');
     }
   }

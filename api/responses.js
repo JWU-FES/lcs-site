@@ -15,7 +15,7 @@ module.exports = async (req, res) => {
   if (req.method !== 'GET') return res.status(405).json({ error: 'method' });
   const { blobs } = await list({ prefix, limit: 1000 });
   const rows = (await Promise.all(blobs.map(async b => {
-    try { const r = await get(b.pathname, { access: 'private' }); return r && r.statusCode === 200 ? await new Response(r.stream).json() : null; }
+    try { const r = await get(b.pathname, { access: 'private', useCache: false }); return r && r.statusCode === 200 ? await new Response(r.stream).json() : null; }
     catch { return null; }
   }))).filter(Boolean).sort((a, b) => (b.updated || '').localeCompare(a.updated || ''));
   res.status(200).json({ responses: rows });

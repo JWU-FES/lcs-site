@@ -22,7 +22,7 @@ module.exports = async (req, res) => {
   const path = 'applications/' + b.id + '.json';
   let created = new Date().toISOString();
   try {
-    const old = await get(path, { access: 'private' });
+    const old = await get(path, { access: 'private', useCache: false });
     if (old && old.statusCode === 200) created = (await new Response(old.stream).json()).created || created;
   } catch (e) { /* first submit */ }
   await put(path, JSON.stringify({ id: b.id, created, updated: new Date().toISOString(), answers: a }), {
