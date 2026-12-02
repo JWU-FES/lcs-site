@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>LCS Sponsorship Kit — Les Créateurs Sociaux</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1514;--mut:#5d6b6a;--teal:#2ED3CC;--teal-d:#0A7C7A;--night:#061211;--line:#e3ebea;--soft:#f1f7f6;--serif:'Fraunces',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:#d9dfde;font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+em{font-family:var(--serif);font-style:italic;font-weight:500}
+
+/* toolbar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(6,18,17,.94);backdrop-filter:blur(10px);color:#fff;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;padding:12px 18px;font-size:13px}
+.bar b{font-weight:700}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:#cfe;font:inherit;padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--night);font-weight:600}
+.btn{border:0;font:inherit;font-weight:700;background:var(--teal);color:var(--night);padding:9px 18px;border-radius:999px;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.12);color:#fff;font-weight:600}
+.hint{font-size:12px;color:#9bb;max-width:330px;line-height:1.35}
+
+/* pages */
+.sheet{display:flex;flex-direction:column;align-items:center;gap:26px;padding:26px 0 60px}
+.page{position:relative;width:794px;height:1123px;background:#fff;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.18);padding:66px 62px 76px;display:flex;flex-direction:column}
+.page.dark{color:#fff;background:radial-gradient(900px 620px at 88% 6%,rgba(46,211,204,.24),transparent 60%),radial-gradient(700px 500px at 0% 108%,rgba(46,211,204,.13),transparent 60%),var(--night)}
+.page>*{position:relative}
+.foot{position:absolute!important;left:62px;right:62px;bottom:32px;display:flex;justify-content:space-between;font-size:10px;color:#9aa9a8;letter-spacing:.1em;text-transform:uppercase}
+.dark .foot{color:#6f8584}
+body[data-view=club] .page[data-part=caravan]{display:none}
+body[data-view=caravan] .page[data-part=club]{display:none}
+
+/* type */
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-d);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--teal)}
+.dark .eyebrow{color:var(--teal)}
+h1{font-size:88px;line-height:.98;letter-spacing:-.045em;font-weight:800}
+h2{font-size:46px;line-height:1.02;letter-spacing:-.04em;font-weight:800;margin-top:14px}
+h1 em,h2 em{color:var(--teal-d);font-weight:500;letter-spacing:-.02em}
+.dark h1 em,.dark h2 em{color:var(--teal)}
+h3{font-size:17px;letter-spacing:-.015em;font-weight:700}
+.sub{font-size:17px;line-height:1.45;color:#3b4a48;margin-top:16px;max-width:560px}
+.dark .sub{color:#b9cfcd}
+.k{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.dark .k{color:#8fa9a7}
+
+/* blocks */
+.big{display:grid;gap:12px}
+.big.c4{grid-template-columns:repeat(4,1fr)}
+.big.c3{grid-template-columns:repeat(3,1fr)}
+.big.c2{grid-template-columns:repeat(2,1fr)}
+.n{border-radius:18px;background:var(--soft);padding:20px 18px 18px}
+.dark .n{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.n b{display:block;font-size:40px;line-height:1;letter-spacing:-.05em;font-weight:800;white-space:nowrap}
+.n b i{font-style:normal;color:var(--teal-d)}
+.dark .n b i{color:var(--teal)}
+.n span{display:block;font-size:12.5px;color:var(--mut);margin-top:8px;line-height:1.3}
+.dark .n span{color:#9fb7b5}
+.n.sm b{font-size:19px;letter-spacing:-.02em}
+
+.pill3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pl{border:1px solid var(--line);border-radius:18px;padding:18px}
+.dark .pl{border-color:rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.pl p{font-size:13px;color:var(--mut);margin-top:4px;line-height:1.4}
+.dark .pl p{color:#a9bfbd}
+.ico{width:36px;height:36px;border-radius:11px;background:#dff8f6;display:grid;place-items:center;margin-bottom:12px}
+.ico svg{width:18px;height:18px;stroke:var(--teal-d);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dark .ico{background:rgba(46,211,204,.16)}
+.dark .ico svg{stroke:var(--teal)}
+
+.checks{list-style:none;display:grid;gap:12px}
+.checks.c2{grid-template-columns:1fr 1fr;column-gap:22px}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.35}
+.checks li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;margin-top:-1px;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23061211' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.checks li b{font-weight:700}
+
+.band{border-radius:22px;background:var(--night);color:#fff;padding:26px 28px}
+.band .k{color:var(--teal)}
+
+.ev{border-radius:20px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
+.ev .body{padding:18px 20px 20px}
+.ev .when{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-d)}
+.ev h3{font-size:22px;margin-top:6px;letter-spacing:-.025em}
+.ev p{font-size:13px;color:var(--mut);margin-top:4px}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chip{background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.chip i{font-style:normal;color:var(--teal-d)}
+
+.logo{width:52px;height:54px;display:block}
+.logo svg{width:100%;height:100%}
+.brand{display:flex;align-items:center;gap:14px}
+.brand small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9fb7b5;font-weight:600;line-height:1.5}
+
+/* photo slots */
+.ph{position:relative;border-radius:16px;background:linear-gradient(135deg,#d7ecea,#bfe1de);overflow:hidden;cursor:pointer;display:grid;place-items:center;text-align:center;font-size:11px;color:#3a6764;background-size:cover;background-position:center}
+.ph span{padding:0 10px}
+.ph.has span{display:none}
+.ph::before{content:"";position:absolute;inset:0;border:1.5px dashed rgba(10,124,122,.4);border-radius:inherit;pointer-events:none}
+.ph.has::before{display:none}
+.ph input{display:none}
+
+/* fill-in */
+.fill{background:#fff6b8;border-radius:4px;padding:0 4px;outline:0;box-shadow:inset 0 -1px 0 #e6c800}
+.dark .fill,.band .fill{background:rgba(255,230,90,.2);box-shadow:inset 0 -1px 0 #f2d640;color:#fff}
+body.nohl .demo-tag{display:none}
+body.nohl .fill{background:none;box-shadow:none;padding:0}
+[contenteditable=true]:focus{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
+
+.stars{position:absolute!important;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:62px 62px;-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 75%);mask-image:linear-gradient(180deg,#000 0%,transparent 75%)}
+.wm{position:absolute!important;pointer-events:none;color:#fff;opacity:.08}
+.wm svg{width:100%;height:100%;display:block}
+.wm::after{content:"";position:absolute;inset:0}
+.demo-tag{position:absolute!important;top:22px;right:26px;z-index:5;background:#ffb020;color:#2a1c00;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.rule{position:absolute!important;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),transparent 70%);opacity:.9}
+
+@page{size:A4;margin:0}
+@media print{
+  body{background:#fff}
+  .bar{display:none}
+  .sheet{padding:0;gap:0;display:block}
+  html,body{width:210mm;margin:0;padding:0}
+  .sheet{zoom:1!important;width:210mm}
+  .page{box-shadow:none;width:210mm;height:296.6mm;margin:0;break-after:page;page-break-after:always;break-inside:avoid}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .fill{background:none!important;box-shadow:none!important;padding:0!important}
+  .ph:not(.has) span{display:none}
+  .ph::before{display:none}
+}
+@media screen and (max-width:840px){.sheet{zoom:calc(100vw/860px)}}
+</style>
+</head>
+<body data-view="all">
+
+<div class="bar" role="toolbar" aria-label="Kit controls">
+  <b>LCS Sponsorship Kit</b>
+  <div class="seg" role="group" aria-label="Which version">
+    <button data-v="all" aria-pressed="true">Full kit · 7 p.</button>
+    <button data-v="club" aria-pressed="false">Club · 4 p.</button>
+    <button data-v="caravan" aria-pressed="false">Caravan · 4 p.</button>
+  </div>
+  <button class="btn" id="dl">Download PDF</button>
+  <button class="btn ghost" id="hl">Hide yellow fields</button>
+  <span class="hint">Click any text to edit. Yellow fields still need your input. Click a photo box to add a photo. In the print window choose “Save as PDF”.</span>
+</div>
+
+<main class="sheet" id="doc" contenteditable="true" spellcheck="false">
+
+<!-- 1 · COVER -->
+<section class="page dark" data-part="club">
+    <div class="stars"></div>
+  <div class="rule" style="top:0"></div>
+  <div class="wm" style="width:400px;height:400px;right:-130px;top:150px"><svg viewBox="-1 -1 390 400" aria-hidden="true"><path d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z" fill="#22BDB8" fill-rule="evenodd"/><path d="M387.3 230.3 317.0 275.3 315.3 274.7 314.7 242.3 284.0 242.7 284.3 336.0 387.7 269.0ZM31.7 106.3 0.0 128.3 0.0 270.0 98.0 335.7 98.0 296.7 33.0 252.3ZM284.0 61.3 284.0 215.7 387.3 216.0 387.0 183.0 315.7 182.0 315.3 122.7 318.3 122.7 386.3 167.0 387.3 127.7ZM189.7 0.0 124.7 43.7 124.7 355.0 188.0 397.7 192.0 398.0 254.7 356.0 255.0 317.7 190.7 359.0 156.0 336.0 155.7 63.0 191.3 39.7 255.0 81.3 255.3 43.0Z" fill="currentColor" fill-rule="evenodd"/></svg></div>
+  <div class="brand"><div class="logo" style="color:#fff"><svg viewBox="-1 -1 390 400" aria-hidden="true"><path d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z" fill="#22BDB8" fill-rule="evenodd"/><path d="M387.3 230.3 317.0 275.3 315.3 274.7 314.7 242.3 284.0 242.7 284.3 336.0 387.7 269.0ZM31.7 106.3 0.0 128.3 0.0 270.0 98.0 335.7 98.0 296.7 33.0 252.3ZM284.0 61.3 284.0 215.7 387.3 216.0 387.0 183.0 315.7 182.0 315.3 122.7 318.3 122.7 386.3 167.0 387.3 127.7ZM189.7 0.0 124.7 43.7 124.7 355.0 188.0 397.7 192.0 398.0 254.7 356.0 255.0 317.7 190.7 359.0 156.0 336.0 155.7 63.0 191.3 39.7 255.0 81.3 255.3 43.0Z" fill="currentColor" fill-rule="evenodd"/></svg></div><small>Student club<br>FEG Fès · USMBA</small></div>
+  <div style="margin-top:auto">
+    <p class="eyebrow">Sponsorship kit · 2026–2027</p>
+    <h1 style="margin-top:22px">Les Créateurs<br><em>Sociaux.</em></h1>
+    <p class="sub" style="font-size:21px;max-width:470px;margin-top:24px">Students who don’t just attend.<br>They organize, lead and give back.</p>
+  </div>
+  <div class="big c3" style="margin-top:54px">
+    <div class="n"><b>1,000<i>+</i></b><span>students in our community</span></div>
+    <div class="n"><b>440<i>+</i></b><span>at our biggest conference</span></div>
+    <div class="n"><b>500K<i>+</i></b><span>Instagram views on Fye9</span></div>
+  </div>
+  <div class="foot"><span>Prepared for <span class="fill">Company name</span></span><span>@lcs.fegf</span></div>
+</section>
+
+<!-- 2 · LCS IN 30 SECONDS -->
+<section class="page" data-part="club">
+  <p class="eyebrow">LCS in 30 seconds</p>
+  <h2>Where theory<br>meets <em>practice.</em></h2>
+  <p class="sub">The student club of FEG Fès (USMBA) since 2023. We build the skills lecture halls don’t teach, by having students run real projects.</p>
+
+  <div class="big c4" style="margin-top:34px">
+    <div class="n"><b>1,000<i>+</i></b><span>students reached</span></div>
+    <div class="n"><b style="font-size:34px;padding-top:4px">100–150</b><span>active members a year</span></div>
+    <div class="n"><b>500K<i>+</i></b><span>views on our biggest event</span></div>
+    <div class="n"><b>46</b><span>members ran Fye9</span></div>
+  </div>
+
+  <p class="k" style="margin-top:40px">What we do</p>
+  <div class="pill3" style="margin-top:12px">
+    <div class="pl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6z"/></svg></div><h3>Learn</h3><p>Certified, hands-on workshops.</p></div>
+    <div class="pl"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M10.8 7.2L6.2 15.8M13.2 7.2l4.6 8.6M7.5 18h9"/></svg></div><h3>Meet</h3><p>Conferences with entrepreneurs and pros.</p></div>
+    <div class="pl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><h3>Give back</h3><p>Outings and humanitarian action.</p></div>
+  </div>
+
+  <p style="font-family:var(--serif);font-style:italic;font-size:28px;line-height:1.25;letter-spacing:-.01em;margin:auto 0;padding:30px 0">“We don’t want you to <span style="color:var(--teal-d)">attend</span> activities.<br>We want you to <span style="color:var(--teal-d)">organize and lead</span> them.”</p>
+  <div class="band">
+    <p class="k">Why partner with us</p>
+    <ul class="checks" style="margin-top:16px">
+      <li><span><b>Reach</b> 1,000+ engaged students at FEG Fès and USMBA.</span></li>
+      <li><span><b>Be seen</b> on campus, Instagram and LinkedIn.</span></li>
+      <li><span><b>Stand for</b> youth, entrepreneurship and social impact.</span></li>
+    </ul>
+  </div>
+  <div class="foot"><span>Les Créateurs Sociaux</span><span>@lcs.fegf</span></div>
+</section>
+
+<!-- 3 · PROOF -->
+<section class="page" data-part="club">
+  <p class="eyebrow">Track record</p>
+  <h2>Already <em>delivered.</em></h2>
+
+  <div class="big c2" style="margin-top:28px;gap:14px">
+    <div class="ev">
+      <label class="ph" style="height:180px;border-radius:0"><span>Photo · The First Step</span><input type="file" accept="image/*"></label>
+      <div class="body"><span class="when">May 2024 · FST Fès</span><h3>The First Step</h3><p>Our first national event. It proved a student club can run a professional conference.</p></div>
+    </div>
+    <div class="ev">
+      <label class="ph" style="height:180px;border-radius:0"><span>Photo · Fye9 L’Entrepreneur Li Fik</span><input type="file" accept="image/*"></label>
+      <div class="body"><span class="when">18 May 2025 · CCF USMBA</span><h3>Fye9 L’Entrepreneur Li Fik</h3>
+        <div class="chips"><span class="chip">440<i>+</i> participants</span><span class="chip">22 clubs</span><span class="chip">9 speakers</span><span class="chip">500K<i>+</i> views</span></div></div>
+    </div>
+  </div>
+
+  <p style="margin-top:14px;font-size:13px;color:var(--mut)">Fye9 was the largest para-university event in the Fès-Meknès region run by a student club. National TV coverage by SNRT.</p>
+
+  <p class="k" style="margin-top:26px">Ramadan 2025 · one month, four projects</p>
+  <div class="big c4" style="margin-top:12px">
+    <div class="n sm"><b>230 meals</b><span>iftar given in hospitals and streets, 7 outings</span></div>
+    <div class="n sm"><b>6 live shows</b><span>Ramadan Connect, 20K+ views</span></div>
+    <div class="n sm"><b>3 languages</b><span>inter-club public speaking contest</span></div>
+    <div class="n sm"><b>100+ students</b><span>at an entrepreneurship talk</span></div>
+  </div>
+
+  <div class="band" style="margin-top:22px;padding:20px 24px">
+    <p class="k">Run lean</p>
+    <p style="font-size:17px;line-height:1.35;margin-top:8px"><b>Fye9 cost 14,346 MAD in total.</b> Funded by sponsors, ticket sales and donations, with every dirham reported back.</p>
+  </div>
+
+  <div class="big c3" style="margin-top:auto;padding-top:18px">
+    <label class="ph" style="height:110px"><span>Photo · Workshop</span><input type="file" accept="image/*"></label>
+    <label class="ph" style="height:110px"><span>Photo · Iftar outing</span><input type="file" accept="image/*"></label>
+    <label class="ph" style="height:110px"><span>Photo · Team</span><input type="file" accept="image/*"></label>
+  </div>
+  <div class="foot"><span>Les Créateurs Sociaux</span><span>@lcs.fegf</span></div>
+</section>
+
+<!-- 4 · CARAVAN -->
+<section class="page dark" data-part="caravan">
+    <div class="stars"></div>
+  <div class="rule" style="top:0"></div>
+  <div class="wm" style="width:360px;height:360px;right:-120px;top:120px"><svg viewBox="-1 -1 390 400" aria-hidden="true"><path d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z" fill="#22BDB8" fill-rule="evenodd"/><path d="M387.3 230.3 317.0 275.3 315.3 274.7 314.7 242.3 284.0 242.7 284.3 336.0 387.7 269.0ZM31.7 106.3 0.0 128.3 0.0 270.0 98.0 335.7 98.0 296.7 33.0 252.3ZM284.0 61.3 284.0 215.7 387.3 216.0 387.0 183.0 315.7 182.0 315.3 122.7 318.3 122.7 386.3 167.0 387.3 127.7ZM189.7 0.0 124.7 43.7 124.7 355.0 188.0 397.7 192.0 398.0 254.7 356.0 255.0 317.7 190.7 359.0 156.0 336.0 155.7 63.0 191.3 39.7 255.0 81.3 255.3 43.0Z" fill="currentColor" fill-rule="evenodd"/></svg></div>
+  <div class="brand"><div class="logo" style="color:#fff"><svg viewBox="-1 -1 390 400" aria-hidden="true"><path d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z" fill="#22BDB8" fill-rule="evenodd"/><path d="M387.3 230.3 317.0 275.3 315.3 274.7 314.7 242.3 284.0 242.7 284.3 336.0 387.7 269.0ZM31.7 106.3 0.0 128.3 0.0 270.0 98.0 335.7 98.0 296.7 33.0 252.3ZM284.0 61.3 284.0 215.7 387.3 216.0 387.0 183.0 315.7 182.0 315.3 122.7 318.3 122.7 386.3 167.0 387.3 127.7ZM189.7 0.0 124.7 43.7 124.7 355.0 188.0 397.7 192.0 398.0 254.7 356.0 255.0 317.7 190.7 359.0 156.0 336.0 155.7 63.0 191.3 39.7 255.0 81.3 255.3 43.0Z" fill="currentColor" fill-rule="evenodd"/></svg></div><small>Les Créateurs Sociaux<br>Humanitarian initiative</small></div>
+  <p class="eyebrow" style="margin-top:auto">Sponsorship proposal · Edition 2026–2027</p>
+  <h1 style="margin-top:20px;font-size:82px">La Caravane<br><em>Scolaire.</em></h1>
+  <p class="sub" style="font-size:20px;max-width:540px;margin-top:22px">20 student volunteers travel from Fès to Taounate to equip, repaint and bring joy to a school of <b style="color:#fff">135 pupils</b>.</p>
+
+  <div class="big c4" style="margin-top:40px">
+    <div class="n"><b>135</b><span>pupils</span></div>
+    <div class="n"><b>20</b><span>student volunteers</span></div>
+    <div class="n"><b style="font-size:26px;padding:7px 0 6px">Taounate</b><span>from Fès, round trip</span></div>
+    <div class="n"><b style="font-size:26px;padding:7px 0 6px">3 Feb</b><span>2027</span></div>
+  </div>
+
+  <div class="pill3" style="margin-top:14px">
+    <div class="pl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16z"/></svg></div><h3>Equip</h3><p>Clothes, kits, books and games.</p></div>
+    <div class="pl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg></div><h3>Renew</h3><p>A fresh, painted, decorated school.</p></div>
+    <div class="pl"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div><h3>Care</h3><p>Hygiene, meals and attention.</p></div>
+  </div>
+  <div class="foot"><span>Organized by LCS · FEG Fès · 1,000+ student community · Seen on SNRT</span><span>@lcs.fegf</span></div>
+</section>
+
+<!-- 4b · WHAT WE BRING -->
+<section class="page" data-part="caravan">
+  <p class="eyebrow">What the caravan brings</p>
+  <h2>One school.<br>135 pupils. <em>Everything covered.</em></h2>
+  <p class="sub" style="font-size:16px">Sponsor a whole category, or a single item. Every line below is a real need.</p>
+
+  <div class="big c3" style="margin-top:24px;gap:10px">
+    <div class="n sm"><b>Clothing &amp; shoes</b><span>Tracksuits, shoes, gloves, hats and socks for the children</span></div>
+    <div class="n sm"><b>School kits</b><span>Individual kits: pencil case, pens, pencils, eraser, ruler, colors, notebook</span></div>
+    <div class="n sm"><b>Books, toys &amp; games</b><span>Illustrated books, educational toys, puzzles, footballs</span></div>
+    <div class="n sm"><b>Hygiene kits</b><span>Individual pouches: toothbrush, toothpaste, soap</span></div>
+    <div class="n sm"><b>Repaint the school</b><span>Paint, murals, rollers, brushes, protection, cleaning</span></div>
+    <div class="n sm"><b>Art &amp; decoration</b><span>Posters, wall art and classroom decoration</span></div>
+    <div class="n sm"><b>Food &amp; water</b><span>Drinking water, breakfast and snacks for children and volunteers</span></div>
+    <div class="n sm"><b>Transport</b><span>Minibus for 20 volunteers, Fès to Taounate, goods, fuel</span></div>
+    <div class="n sm"><b>Communication</b><span>Banner, badges, visuals, photos and video, sponsor thank-yous</span></div>
+  </div>
+  <div class="n" style="margin-top:14px;display:flex;gap:18px;align-items:flex-start;padding:18px 20px">
+    <div style="flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#061211" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg></div>
+    <div><p class="k">The school</p>
+    <p style="font-size:15px;font-weight:700;margin-top:4px;line-height:1.35">Central primary school, Douar Zaouia</p>
+    <p style="font-size:13px;color:var(--mut);margin-top:2px">Commune of Kissane Ou Ghfsay, Taounate province. 4 classrooms to repaint, inside and on the outer walls.</p></div>
+  </div>
+  <p style="margin-top:10px;font-size:13px;color:var(--mut)">Plus thank-you gifts and framed certificates for the school director and teachers.</p>
+
+  <div class="band" style="margin-top:auto">
+    <p class="k">We have done this before</p>
+    <div class="big c3" style="margin-top:14px">
+      <div><b style="font-size:34px;letter-spacing:-.04em;color:var(--teal)">230</b><p style="font-size:13px;margin-top:2px;color:#cfe">iftar meals given at CHU Hassan II, Hôpital Ghassani and in the streets of Fès</p></div>
+      <div><b style="font-size:34px;letter-spacing:-.04em;color:var(--teal)">7</b><p style="font-size:13px;margin-top:2px;color:#cfe">distribution outings in 8 days, run by student teams</p></div>
+      <div><b style="font-size:34px;letter-spacing:-.04em;color:var(--teal)">3,900</b><p style="font-size:13px;margin-top:2px;color:#cfe">MAD raised from donors and fully spent on the meals</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>La Caravane Scolaire</span><span>@lcs.fegf</span></div>
+</section>
+
+<!-- 5 · CARAVAN SUPPORT -->
+<section class="page" data-part="caravan">
+    <p class="eyebrow">Your support</p>
+  <h2>Help us <em>get there.</em></h2>
+
+  <div class="big c2" style="margin-top:30px;gap:14px;align-items:stretch">
+    <div class="band" style="display:flex;flex-direction:column">
+      <p class="k">Total budget</p>
+      <b style="font-size:40px;letter-spacing:-.05em;line-height:1;margin-top:14px;white-space:nowrap">45,000 MAD</b>
+      <p style="color:#9fb7b5;font-size:13px;margin-top:auto;padding-top:18px">Full, partial or in-kind support welcome.</p>
+    </div>
+    <div class="n" style="padding:22px">
+      <p class="k">Where it goes</p>
+      <table style="width:100%;border-collapse:collapse;margin-top:10px;font-size:14px"><tr><td style="padding:9px 0;border-bottom:1px solid #dbe7e5">Minibus &amp; transport</td><td style="text-align:right;font-weight:700;white-space:nowrap;padding-left:8px;border-bottom:1px solid #dbe7e5"><span class="fill">30,000 MAD</span></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #dbe7e5">Clothes &amp; school kits</td><td style="text-align:right;font-weight:700;white-space:nowrap;padding-left:8px;border-bottom:1px solid #dbe7e5"><span class="fill">20,000 MAD</span></td></tr><tr><td style="padding:9px 0;border-bottom:1px solid #dbe7e5">School renovation</td><td style="text-align:right;font-weight:700;white-space:nowrap;padding-left:8px;border-bottom:1px solid #dbe7e5"><span class="fill">3,000 MAD</span></td></tr><tr><td style="padding:9px 0;">Food, hygiene &amp; communication</td><td style="text-align:right;font-weight:700;white-space:nowrap;padding-left:8px;"><span class="fill">3,000 MAD</span></td></tr></table>
+    </div>
+  </div>
+
+  <p class="k" style="margin-top:36px">Three ways to help</p>
+  <div class="pill3" style="margin-top:12px">
+    <div class="pl"><h3>Funding</h3><p>All or part of the budget.</p></div>
+    <div class="pl"><h3>In kind</h3><p>Transport, supplies, food, printing.</p></div>
+    <div class="pl"><h3>Media</h3><p>Coverage and relays.</p></div>
+  </div>
+
+  <p class="k" style="margin-top:36px">What you get</p>
+  <ul class="checks c2" style="margin-top:14px">
+    <li><span><b>Your logo</b> on caravan materials</span></li>
+    <li><span><b>Thank-you posts</b> on Instagram and LinkedIn</span></li>
+    <li><span><b>A mention</b> at the handover</span></li>
+    <li><span><b>Photos and a recap</b> after the caravan</span></li>
+  </ul>
+
+  <div class="band" style="margin-top:auto">
+    <p class="k">How it works</p>
+    <div class="big c4" style="margin-top:16px;gap:10px">
+      <div><b style="font-size:28px;color:var(--teal)">1</b><p style="font-size:13px;margin-top:4px">We talk</p></div>
+      <div><b style="font-size:28px;color:var(--teal)">2</b><p style="font-size:13px;margin-top:4px">You choose what to support</p></div>
+      <div><b style="font-size:28px;color:var(--teal)">3</b><p style="font-size:13px;margin-top:4px">We deliver the caravan</p></div>
+      <div><b style="font-size:28px;color:var(--teal)">4</b><p style="font-size:13px;margin-top:4px">You get the recap</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>La Caravane Scolaire</span><span>@lcs.fegf</span></div>
+</section>
+
+<!-- 6 · CONTACT -->
+<section class="page dark" data-part="club caravan">
+    <div class="stars"></div>
+  <div class="rule" style="top:0"></div>
+  <div class="wm" style="width:440px;height:440px;right:-170px;top:180px"><svg viewBox="-1 -1 390 400" aria-hidden="true"><path d="M282.7 216.0 283.7 242.7 315.0 243.7 315.7 276.0 389.0 229.7 388.0 215.7ZM315.0 122.0 315.3 183.0 388.7 182.7 388.7 166.0 379.7 162.0 319.3 122.3ZM96.7 61.3 31.3 105.7 33.0 109.3 33.0 254.0 98.7 297.0 99.3 62.0ZM189.7 39.0 155.3 62.3 155.3 335.7 184.7 356.7 191.7 359.3 254.0 318.7 254.7 323.3 256.7 323.3 256.7 82.0 192.7 39.3Z" fill="#22BDB8" fill-rule="evenodd"/><path d="M387.3 230.3 317.0 275.3 315.3 274.7 314.7 242.3 284.0 242.7 284.3 336.0 387.7 269.0ZM31.7 106.3 0.0 128.3 0.0 270.0 98.0 335.7 98.0 296.7 33.0 252.3ZM284.0 61.3 284.0 215.7 387.3 216.0 387.0 183.0 315.7 182.0 315.3 122.7 318.3 122.7 386.3 167.0 387.3 127.7ZM189.7 0.0 124.7 43.7 124.7 355.0 188.0 397.7 192.0 398.0 254.7 356.0 255.0 317.7 190.7 359.0 156.0 336.0 155.7 63.0 191.3 39.7 255.0 81.3 255.3 43.0Z" fill="currentColor" fill-rule="evenodd"/></svg></div>
+  <p class="eyebrow">They already trust us</p>
+  <div class="big c3" style="margin-top:16px">
+    <div class="n" style="text-align:center;padding:18px 8px"><b style="font-size:14px;letter-spacing:0;white-space:normal">HECF Business School</b></div>
+    <div class="n" style="text-align:center;padding:18px 8px"><b style="font-size:14px;letter-spacing:0;white-space:normal">ALC Fès</b></div>
+    <div class="n" style="text-align:center;padding:18px 8px"><b style="font-size:14px;letter-spacing:0;white-space:normal">Goethe · German language center</b></div>
+  </div>
+
+  <div style="margin-top:auto">
+    <h1 style="font-size:76px">Let’s build it<br><em>together.</em></h1>
+    <p class="sub" style="font-size:19px">One conversation is enough to start.</p>
+    <div class="big c2" style="margin-top:32px;max-width:560px">
+      <div class="n"><span style="margin:0 0 6px">Contact</span><b style="font-size:17px;letter-spacing:-.01em">Kawtar Rida</b></div>
+      <div class="n"><span style="margin:0 0 6px">Phone / WhatsApp</span><b style="font-size:17px;letter-spacing:-.01em">+212 691 383 610</b></div>
+      <div class="n"><span style="margin:0 0 6px">E-mail</span><b style="font-size:17px;letter-spacing:-.01em">lescreateurssociaux@gmail.com</b></div>
+      <div class="n"><span style="margin:0 0 6px">Instagram</span><b style="font-size:17px;letter-spacing:-.01em">@lcs.fegf</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>FEG Fès · Université Sidi Mohamed Ben Abdellah · Fès, Morocco</span><span>LCS</span></div>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var body=document.body,doc=document.getElementById('doc');
+  document.querySelectorAll('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      body.dataset.view=b.dataset.v;
+      document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    });
+  });
+  doc.querySelectorAll('.fill').forEach(function(f){f.dataset.orig=f.textContent});
+  document.getElementById('dl').addEventListener('click',function(){
+    var left=[].filter.call(doc.querySelectorAll('.fill'),function(f){return f.dataset.orig===f.textContent&&f.closest('.page').offsetParent!==null}).length;
+    if(left&&!confirm(left+' yellow field(s) in this version still show placeholder text and will print as is. Download anyway?'))return;
+    window.print();
+  });
+  var hl=document.getElementById('hl');
+  hl.addEventListener('click',function(){var off=body.classList.toggle('nohl');hl.textContent=off?'Show yellow fields':'Hide yellow fields'});
+  doc.querySelectorAll('.ph').forEach(function(p){p.setAttribute('contenteditable','false')});
+  doc.querySelectorAll('.ph input').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var f=inp.files&&inp.files[0];if(!f)return;
+      var r=new FileReader();r.onload=function(){var ph=inp.parentNode;ph.style.backgroundImage='url('+r.result+')';ph.classList.add('has')};
+      r.readAsDataURL(f);
+    });
+  });
+  doc.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.closest&&e.target.closest('.fill'))e.preventDefault()});
+})();
+</script>
+</body>
+</html>
